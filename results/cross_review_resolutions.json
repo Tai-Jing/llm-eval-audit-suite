@@ -1,0 +1,41 @@
+{
+  "cross_review_rounds": [
+    {
+      "round": 1,
+      "reviewer_model": "gpt-6.2-astra@medium",
+      "report_file": "results/gpt_cross_review_round1.json",
+      "total_findings": 16,
+      "high_severity": 8,
+      "resolutions": [
+        "CR-01: Added CACHE_SCHEMA_VERSION='v2', provider_hash, and output-affecting Chat Completions parameters (stop, n, seed, penalties, logprobs) into make_cache_key envelope.",
+        "CR-02: Implemented RFC 8895 multiline SSEEventParser handling CRLF, comments, optional space after colon, and EOF flush.",
+        "CR-03: Moved upstream streaming connection & bounded exponential-backoff retry BEFORE committing StreamingResponse so upstream 429/5xx return proper HTTP errors; prevented caching incomplete streams.",
+        "CR-04: Guarded ProxyStore SQLite operations with threading.Lock, timeout=30.0, and PRAGMA busy_timeout=30000.",
+        "CR-05: Implemented build_cached_sse_chunks to replay both text content and cached tool_calls delta chunks.",
+        "CR-06: Added validate_bind_security refusing non-loopback binds without explicit Bearer token auth.",
+        "CR-07: Extended redact_secrets to mask URL userinfo, sensitive query parameters, JSON credential fields, and arbitrary configured API keys.",
+        "CR-08 & CR-09: Added clause-scoped negation guards (_is_negated_match) and ambiguity tracking in extract_mcq_answer and extract_yes_no_maybe.",
+        "CR-10 & CR-11: Enforced unique qid indexing, strict boolean native_correct schema validation, valid_choices & finish_reason propagation, and cross-framework SHA-256 fingerprint checks.",
+        "CR-12: Replaced heuristic centered bootstrap p-value with calibrated paired sign-flip randomization (permutation) test.",
+        "CR-13: Aligned LC Win-Rate to official AlpacaEval 2.0 length_controlled_minimal unregularized logistic GLM (C=np.inf) with bootstrap 95% CI.",
+        "CR-14: Added strict equal-length / k>=2 validation and explicit None return for undefined zero-denominator kappa cases.",
+        "CR-15: Preserved multimodal image_url -> input_image parts and multi-prompt /v1/completions handling.",
+        "CR-16: Removed fabricated 0.001s cache-hit latencies (recording ttft_s=None, total_s=0.0), added failed_requests and live-only denominators to /metrics."
+      ]
+    },
+    {
+      "round": 2,
+      "reviewer_model": "gpt-6.3-astra@medium",
+      "report_file": "results/gpt_cross_review.json",
+      "total_findings": 16,
+      "high_severity_fixed": 4,
+      "resolutions": [
+        "CR-01 (HIGH): Stopped emitting normal finish_reason + [DONE] on incomplete/failed streams; emits explicit SSE `event: error` without [DONE].",
+        "CR-06 & CR-07 (HIGH): Hardened fingerprint verification in gpqa_audit.py to fail-closed on ANY missing or empty fingerprint, and enforced exact QID set equality in compare_models_on_gpqa.",
+        "CR-08 (MEDIUM): Scoped negation checks strictly to current clause (split on sentence/clause boundaries) to prevent false rejection after distractor elimination.",
+        "CR-11 & CR-12 (MEDIUM): Added finite/range validation in stats.py, switched std_delta to population std (ddof=0) matching AlpacaEval 2.0, and return None CI for n < 5.",
+        "CR-16 (LOW): Replaced string comparison with constant-time hmac.compare_digest for proxy Bearer authentication."
+      ]
+    }
+  ]
+}

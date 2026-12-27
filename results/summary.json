@@ -1,0 +1,2108 @@
+{
+  "suite": "llm-eval-audit-suite",
+  "environment": {
+    "python": "3.11.17",
+    "platform": "macOS-26.4-arm64-arm-64bit",
+    "evalscope": "1.16.0",
+    "lm-eval": "0.4.13",
+    "opencompass": "0.5.5",
+    "openbench": "0.5.3",
+    "inspect-ai": "0.3.125",
+    "deepeval": "4.3.7",
+    "alpaca-eval": "0.6.6",
+    "openai": "3.76.1",
+    "httpx": "0.28.1",
+    "fastapi": "0.169.0",
+    "datasets": "4.8.4",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.1"
+  },
+  "gpqa_diamond": {
+    "models": {
+      "gpt-6.1-sol": {
+        "model": "gpt-6.1-sol",
+        "frameworks": [
+          "opencompass",
+          "evalscope",
+          "lm_eval",
+          "simple_evals",
+          "openbench"
+        ],
+        "n_items": 198,
+        "alignment_check": {
+          "fingerprint_verified": true,
+          "raw_counts": {
+            "opencompass": 198,
+            "evalscope": 198,
+            "lm_eval": 198,
+            "simple_evals": 198,
+            "openbench": 198
+          },
+          "duplicate_qids": {},
+          "missing_qids": {}
+        },
+        "harmonization": {
+          "n_items": 198,
+          "native_acc": {
+            "opencompass": 0.8081,
+            "evalscope": 0.8586,
+            "lm_eval": 0.7879,
+            "simple_evals": 0.7778,
+            "openbench": 0.8232
+          },
+          "harmonized_acc": {
+            "opencompass": 0.8081,
+            "evalscope": 0.8586,
+            "lm_eval": 0.8232,
+            "simple_evals": 0.7778,
+            "openbench": 0.8232
+          },
+          "native_spread_pp": 8.08,
+          "harmonized_spread_pp": 8.08,
+          "spread_reduction_pp": 0.0,
+          "native_std_pp": 2.85,
+          "harmonized_std_pp": 2.61,
+          "disagreed_items_native": 63,
+          "disagreed_items_harmonized": 57,
+          "cause_counts": {
+            "unanimous_native": 135,
+            "prompt_template_sensitivity": 55,
+            "regex_extraction_miss": 6,
+            "mixed_extraction_and_prompt": 2
+          }
+        },
+        "fleiss_kappa_native": 0.522,
+        "fleiss_kappa_harmonized": 0.5451,
+        "disagreement_matrix_native_pct": {
+          "opencompass": {
+            "opencompass": 0.0,
+            "evalscope": 10.1,
+            "lm_eval": 16.16,
+            "simple_evals": 14.14,
+            "openbench": 15.66
+          },
+          "evalscope": {
+            "opencompass": 10.1,
+            "evalscope": 0.0,
+            "lm_eval": 13.13,
+            "simple_evals": 13.13,
+            "openbench": 14.65
+          },
+          "lm_eval": {
+            "opencompass": 16.16,
+            "evalscope": 13.13,
+            "lm_eval": 0.0,
+            "simple_evals": 17.17,
+            "openbench": 16.67
+          },
+          "simple_evals": {
+            "opencompass": 14.14,
+            "evalscope": 13.13,
+            "lm_eval": 17.17,
+            "simple_evals": 0.0,
+            "openbench": 15.66
+          },
+          "openbench": {
+            "opencompass": 15.66,
+            "evalscope": 14.65,
+            "lm_eval": 16.67,
+            "simple_evals": 15.66,
+            "openbench": 0.0
+          }
+        },
+        "disagreement_matrix_harmonized_pct": {
+          "opencompass": {
+            "opencompass": 0.0,
+            "evalscope": 10.1,
+            "lm_eval": 12.63,
+            "simple_evals": 14.14,
+            "openbench": 15.66
+          },
+          "evalscope": {
+            "opencompass": 10.1,
+            "evalscope": 0.0,
+            "lm_eval": 10.61,
+            "simple_evals": 13.13,
+            "openbench": 14.65
+          },
+          "lm_eval": {
+            "opencompass": 12.63,
+            "evalscope": 10.61,
+            "lm_eval": 0.0,
+            "simple_evals": 14.65,
+            "openbench": 14.14
+          },
+          "simple_evals": {
+            "opencompass": 14.14,
+            "evalscope": 13.13,
+            "lm_eval": 14.65,
+            "simple_evals": 0.0,
+            "openbench": 15.66
+          },
+          "openbench": {
+            "opencompass": 15.66,
+            "evalscope": 14.65,
+            "lm_eval": 14.14,
+            "simple_evals": 15.66,
+            "openbench": 0.0
+          }
+        },
+        "pairwise_significance": {
+          "opencompass_vs_evalscope": {
+            "native_delta_pp": -5.05,
+            "native_bootstrap_95_ci_pp": [
+              -9.6,
+              -1.01
+            ],
+            "native_perm_p": 0.042596,
+            "native_mcnemar_p": 0.041389,
+            "native_discordant": {
+              "fw1_only": 5,
+              "fw2_only": 15
+            },
+            "harmonized_mcnemar_p": 0.041389
+          },
+          "opencompass_vs_lm_eval": {
+            "native_delta_pp": 2.02,
+            "native_bootstrap_95_ci_pp": [
+              -3.54,
+              7.58
+            ],
+            "native_perm_p": 0.59774,
+            "native_mcnemar_p": 0.595883,
+            "native_discordant": {
+              "fw1_only": 18,
+              "fw2_only": 14
+            },
+            "harmonized_mcnemar_p": 0.689157
+          },
+          "opencompass_vs_simple_evals": {
+            "native_delta_pp": 3.03,
+            "native_bootstrap_95_ci_pp": [
+              -2.02,
+              8.59
+            ],
+            "native_perm_p": 0.347365,
+            "native_mcnemar_p": 0.344704,
+            "native_discordant": {
+              "fw1_only": 17,
+              "fw2_only": 11
+            },
+            "harmonized_mcnemar_p": 0.344704
+          },
+          "opencompass_vs_openbench": {
+            "native_delta_pp": -1.52,
+            "native_bootstrap_95_ci_pp": [
+              -7.07,
+              4.04
+            ],
+            "native_perm_p": 0.721928,
+            "native_mcnemar_p": 0.719438,
+            "native_discordant": {
+              "fw1_only": 14,
+              "fw2_only": 17
+            },
+            "harmonized_mcnemar_p": 0.719438
+          },
+          "evalscope_vs_lm_eval": {
+            "native_delta_pp": 7.07,
+            "native_bootstrap_95_ci_pp": [
+              2.02,
+              12.12
+            ],
+            "native_perm_p": 0.009799,
+            "native_mcnemar_p": 0.010787,
+            "native_discordant": {
+              "fw1_only": 20,
+              "fw2_only": 6
+            },
+            "harmonized_mcnemar_p": 0.189247
+          },
+          "evalscope_vs_simple_evals": {
+            "native_delta_pp": 8.08,
+            "native_bootstrap_95_ci_pp": [
+              3.03,
+              13.13
+            ],
+            "native_perm_p": 0.002,
+            "native_mcnemar_p": 0.003264,
+            "native_discordant": {
+              "fw1_only": 21,
+              "fw2_only": 5
+            },
+            "harmonized_mcnemar_p": 0.003264
+          },
+          "evalscope_vs_openbench": {
+            "native_delta_pp": 3.54,
+            "native_bootstrap_95_ci_pp": [
+              -2.02,
+              8.59
+            ],
+            "native_perm_p": 0.267973,
+            "native_mcnemar_p": 0.265205,
+            "native_discordant": {
+              "fw1_only": 18,
+              "fw2_only": 11
+            },
+            "harmonized_mcnemar_p": 0.265205
+          },
+          "lm_eval_vs_simple_evals": {
+            "native_delta_pp": 1.01,
+            "native_bootstrap_95_ci_pp": [
+              -4.55,
+              6.57
+            ],
+            "native_perm_p": 0.868013,
+            "native_mcnemar_p": 0.863832,
+            "native_discordant": {
+              "fw1_only": 18,
+              "fw2_only": 16
+            },
+            "harmonized_mcnemar_p": 0.137395
+          },
+          "lm_eval_vs_openbench": {
+            "native_delta_pp": -3.54,
+            "native_bootstrap_95_ci_pp": [
+              -9.09,
+              2.02
+            ],
+            "native_perm_p": 0.29957,
+            "native_mcnemar_p": 0.29627,
+            "native_discordant": {
+              "fw1_only": 13,
+              "fw2_only": 20
+            },
+            "harmonized_mcnemar_p": 0.850107
+          },
+          "simple_evals_vs_openbench": {
+            "native_delta_pp": -4.55,
+            "native_bootstrap_95_ci_pp": [
+              -10.1,
+              1.01
+            ],
+            "native_perm_p": 0.155784,
+            "native_mcnemar_p": 0.150763,
+            "native_discordant": {
+              "fw1_only": 11,
+              "fw2_only": 20
+            },
+            "harmonized_mcnemar_p": 0.150763
+          }
+        },
+        "by_domain": {
+          "Biology": {
+            "n": 19,
+            "native_acc_pct": {
+              "opencompass": 78.95,
+              "evalscope": 84.21,
+              "lm_eval": 73.68,
+              "simple_evals": 68.42,
+              "openbench": 68.42
+            },
+            "harmonized_acc_pct": {
+              "opencompass": 78.95,
+              "evalscope": 84.21,
+              "lm_eval": 84.21,
+              "simple_evals": 68.42,
+              "openbench": 68.42
+            }
+          },
+          "Chemistry": {
+            "n": 93,
+            "native_acc_pct": {
+              "opencompass": 70.97,
+              "evalscope": 78.49,
+              "lm_eval": 65.59,
+              "simple_evals": 66.67,
+              "openbench": 73.12
+            },
+            "harmonized_acc_pct": {
+              "opencompass": 70.97,
+              "evalscope": 78.49,
+              "lm_eval": 69.89,
+              "simple_evals": 66.67,
+              "openbench": 73.12
+            }
+          },
+          "Physics": {
+            "n": 86,
+            "native_acc_pct": {
+              "opencompass": 91.86,
+              "evalscope": 94.19,
+              "lm_eval": 94.19,
+              "simple_evals": 91.86,
+              "openbench": 95.35
+            },
+            "harmonized_acc_pct": {
+              "opencompass": 91.86,
+              "evalscope": 94.19,
+              "lm_eval": 95.35,
+              "simple_evals": 91.86,
+              "openbench": 95.35
+            }
+          }
+        },
+        "recovered_by_framework": {
+          "opencompass": {
+            "native_correct": 160,
+            "harmonized_correct": 160,
+            "recovered_items": 0,
+            "native_unparsed": 1
+          },
+          "evalscope": {
+            "native_correct": 170,
+            "harmonized_correct": 170,
+            "recovered_items": 0,
+            "native_unparsed": 0
+          },
+          "lm_eval": {
+            "native_correct": 156,
+            "harmonized_correct": 163,
+            "recovered_items": 7,
+            "native_unparsed": 5
+          },
+          "simple_evals": {
+            "native_correct": 154,
+            "harmonized_correct": 154,
+            "recovered_items": 0,
+            "native_unparsed": 0
+          },
+          "openbench": {
+            "native_correct": 163,
+            "harmonized_correct": 163,
+            "recovered_items": 0,
+            "native_unparsed": 0
+          }
+        },
+        "lm_eval_filter_audit": {
+          "n": 198,
+          "strict_match_acc_pct": 0.0,
+          "flexible_extract_acc_pct": 78.79,
+          "harmonized_acc_pct": 82.32,
+          "strict_to_harmonized_gain_pp": 82.32
+        }
+      },
+      "gpt-6.3-astra": {
+        "model": "gpt-6.3-astra",
+        "frameworks": [
+          "evalscope",
+          "simple_evals",
+          "openbench"
+        ],
+        "n_items": 198,
+        "alignment_check": {
+          "fingerprint_verified": true,
+          "raw_counts": {
+            "evalscope": 198,
+            "simple_evals": 198,
+            "openbench": 198
+          },
+          "duplicate_qids": {},
+          "missing_qids": {}
+        },
+        "harmonization": {
+          "n_items": 198,
+          "native_acc": {
+            "evalscope": 0.8333,
+            "simple_evals": 0.7879,
+            "openbench": 0.8283
+          },
+          "harmonized_acc": {
+            "evalscope": 0.8333,
+            "simple_evals": 0.7879,
+            "openbench": 0.8283
+          },
+          "native_spread_pp": 4.55,
+          "harmonized_spread_pp": 4.55,
+          "spread_reduction_pp": 0.0,
+          "native_std_pp": 2.03,
+          "harmonized_std_pp": 2.03,
+          "disagreed_items_native": 66,
+          "disagreed_items_harmonized": 66,
+          "cause_counts": {
+            "unanimous_native": 132,
+            "prompt_template_sensitivity": 66
+          }
+        },
+        "fleiss_kappa_native": 0.2584,
+        "fleiss_kappa_harmonized": 0.2584,
+        "disagreement_matrix_native_pct": {
+          "evalscope": {
+            "evalscope": 0.0,
+            "simple_evals": 29.8,
+            "openbench": 26.77
+          },
+          "simple_evals": {
+            "evalscope": 29.8,
+            "simple_evals": 0.0,
+            "openbench": 10.1
+          },
+          "openbench": {
+            "evalscope": 26.77,
+            "simple_evals": 10.1,
+            "openbench": 0.0
+          }
+        },
+        "disagreement_matrix_harmonized_pct": {
+          "evalscope": {
+            "evalscope": 0.0,
+            "simple_evals": 29.8,
+            "openbench": 26.77
+          },
+          "simple_evals": {
+            "evalscope": 29.8,
+            "simple_evals": 0.0,
+            "openbench": 10.1
+          },
+          "openbench": {
+            "evalscope": 26.77,
+            "simple_evals": 10.1,
+            "openbench": 0.0
+          }
+        },
+        "pairwise_significance": {
+          "evalscope_vs_simple_evals": {
+            "native_delta_pp": 4.55,
+            "native_bootstrap_95_ci_pp": [
+              -3.03,
+              12.12
+            ],
+            "native_perm_p": 0.290271,
+            "native_mcnemar_p": 0.297638,
+            "native_discordant": {
+              "fw1_only": 34,
+              "fw2_only": 25
+            },
+            "harmonized_mcnemar_p": 0.297638
+          },
+          "evalscope_vs_openbench": {
+            "native_delta_pp": 0.51,
+            "native_bootstrap_95_ci_pp": [
+              -6.57,
+              7.58
+            ],
+            "native_perm_p": 1.0,
+            "native_mcnemar_p": 1.0,
+            "native_discordant": {
+              "fw1_only": 27,
+              "fw2_only": 26
+            },
+            "harmonized_mcnemar_p": 1.0
+          },
+          "simple_evals_vs_openbench": {
+            "native_delta_pp": -4.04,
+            "native_bootstrap_95_ci_pp": [
+              -8.59,
+              0.0
+            ],
+            "native_perm_p": 0.105289,
+            "native_mcnemar_p": 0.115318,
+            "native_discordant": {
+              "fw1_only": 6,
+              "fw2_only": 14
+            },
+            "harmonized_mcnemar_p": 0.115318
+          }
+        },
+        "by_domain": {
+          "Biology": {
+            "n": 19,
+            "native_acc_pct": {
+              "evalscope": 73.68,
+              "simple_evals": 63.16,
+              "openbench": 68.42
+            },
+            "harmonized_acc_pct": {
+              "evalscope": 73.68,
+              "simple_evals": 63.16,
+              "openbench": 68.42
+            }
+          },
+          "Chemistry": {
+            "n": 93,
+            "native_acc_pct": {
+              "evalscope": 81.72,
+              "simple_evals": 69.89,
+              "openbench": 74.19
+            },
+            "harmonized_acc_pct": {
+              "evalscope": 81.72,
+              "simple_evals": 69.89,
+              "openbench": 74.19
+            }
+          },
+          "Physics": {
+            "n": 86,
+            "native_acc_pct": {
+              "evalscope": 87.21,
+              "simple_evals": 91.86,
+              "openbench": 95.35
+            },
+            "harmonized_acc_pct": {
+              "evalscope": 87.21,
+              "simple_evals": 91.86,
+              "openbench": 95.35
+            }
+          }
+        },
+        "recovered_by_framework": {
+          "evalscope": {
+            "native_correct": 165,
+            "harmonized_correct": 165,
+            "recovered_items": 0,
+            "native_unparsed": 0
+          },
+          "simple_evals": {
+            "native_correct": 156,
+            "harmonized_correct": 156,
+            "recovered_items": 0,
+            "native_unparsed": 0
+          },
+          "openbench": {
+            "native_correct": 164,
+            "harmonized_correct": 164,
+            "recovered_items": 0,
+            "native_unparsed": 0
+          }
+        },
+        "lm_eval_filter_audit": null
+      }
+    },
+    "model_comparison_evalscope": {
+      "framework": "evalscope",
+      "overall": {
+        "n": 198,
+        "gpt-6.3-astra_acc_pct": 83.33,
+        "gpt-6.1-sol_acc_pct": 85.86,
+        "delta_pp": -2.53,
+        "bootstrap_95_ci_pp": [
+          -9.6,
+          4.55
+        ],
+        "perm_p_value": 0.592641,
+        "mcnemar_p_value": 0.582702,
+        "discordant": {
+          "a_only": 24,
+          "b_only": 29
+        }
+      },
+      "by_domain": {
+        "Biology": {
+          "n": 19,
+          "gpt-6.3-astra_acc_pct": 73.68,
+          "gpt-6.1-sol_acc_pct": 84.21,
+          "delta_pp": -10.53,
+          "bootstrap_95_ci_pp": [
+            -36.84,
+            15.79
+          ],
+          "perm_p_value": 0.727527,
+          "mcnemar_p_value": 0.726562,
+          "discordant": {
+            "a_only": 3,
+            "b_only": 5
+          }
+        },
+        "Chemistry": {
+          "n": 93,
+          "gpt-6.3-astra_acc_pct": 81.72,
+          "gpt-6.1-sol_acc_pct": 78.49,
+          "delta_pp": 3.23,
+          "bootstrap_95_ci_pp": [
+            -8.6,
+            15.05
+          ],
+          "perm_p_value": 0.718628,
+          "mcnemar_p_value": 0.710347,
+          "discordant": {
+            "a_only": 16,
+            "b_only": 13
+          }
+        },
+        "Physics": {
+          "n": 86,
+          "gpt-6.3-astra_acc_pct": 87.21,
+          "gpt-6.1-sol_acc_pct": 94.19,
+          "delta_pp": -6.98,
+          "bootstrap_95_ci_pp": [
+            -16.28,
+            2.33
+          ],
+          "perm_p_value": 0.209079,
+          "mcnemar_p_value": 0.210114,
+          "discordant": {
+            "a_only": 5,
+            "b_only": 11
+          }
+        }
+      }
+    }
+  },
+  "mmlu_pro_bio_chem": {
+    "benchmark": "MMLU-Pro (Biology + Chemistry)",
+    "framework": "EvalScope",
+    "overall": {
+      "n": 320,
+      "gpt-6.3-astra_acc_pct": 90.94,
+      "gpt-6.1-sol_acc_pct": 91.88,
+      "delta_pp": -0.94,
+      "bootstrap_95_ci_pp": [
+        -2.81,
+        0.94
+      ],
+      "bootstrap_p_value": 0.50205,
+      "mcnemar_p_value": 0.507812,
+      "mcnemar_method": "exact_binomial",
+      "discordant": {
+        "a_only": 3,
+        "b_only": 6
+      }
+    },
+    "by_subject": {
+      "biology": {
+        "n": 160,
+        "gpt-6.3-astra_acc_pct": 92.5,
+        "gpt-6.1-sol_acc_pct": 93.75,
+        "delta_pp": -1.25,
+        "bootstrap_95_ci_pp": [
+          -3.75,
+          1.25
+        ],
+        "bootstrap_p_value": 0.627437,
+        "mcnemar_p_value": 0.625,
+        "mcnemar_method": "exact_binomial",
+        "discordant": {
+          "a_only": 1,
+          "b_only": 3
+        }
+      },
+      "chemistry": {
+        "n": 160,
+        "gpt-6.3-astra_acc_pct": 89.38,
+        "gpt-6.1-sol_acc_pct": 90.0,
+        "delta_pp": -0.62,
+        "bootstrap_95_ci_pp": [
+          -3.12,
+          1.88
+        ],
+        "bootstrap_p_value": 1.0,
+        "mcnemar_p_value": 1.0,
+        "mcnemar_method": "exact_binomial",
+        "discordant": {
+          "a_only": 2,
+          "b_only": 3
+        }
+      }
+    }
+  },
+  "livebench": {
+    "n_total": 220,
+    "models": {
+      "gpt-6.3-astra": {
+        "overall_pct": 70.85,
+        "by_category": {
+          "reasoning": 84.77,
+          "math": 57.68,
+          "data_analysis": 76.71,
+          "instruction_following": 64.24
+        }
+      },
+      "gpt-6.1-sol": {
+        "overall_pct": 70.53,
+        "by_category": {
+          "reasoning": 86.14,
+          "math": 56.07,
+          "data_analysis": 75.24,
+          "instruction_following": 64.7
+        }
+      }
+    },
+    "by_category": {
+      "reasoning": {
+        "n": 55,
+        "gpt-6.3-astra_pct": 84.77,
+        "gpt-6.1-sol_pct": 86.14,
+        "delta_pp": -1.36,
+        "ci_95_pp": [
+          -10.45,
+          7.73
+        ],
+        "p_value": 0.829317
+      },
+      "math": {
+        "n": 55,
+        "gpt-6.3-astra_pct": 57.68,
+        "gpt-6.1-sol_pct": 56.07,
+        "delta_pp": 1.62,
+        "ci_95_pp": [
+          -1.56,
+          6.1
+        ],
+        "p_value": 0.549745
+      },
+      "data_analysis": {
+        "n": 55,
+        "gpt-6.3-astra_pct": 76.71,
+        "gpt-6.1-sol_pct": 75.24,
+        "delta_pp": 1.47,
+        "ci_95_pp": [
+          -4.85,
+          7.73
+        ],
+        "p_value": 0.679132
+      },
+      "instruction_following": {
+        "n": 55,
+        "gpt-6.3-astra_pct": 64.24,
+        "gpt-6.1-sol_pct": 64.7,
+        "delta_pp": -0.45,
+        "ci_95_pp": [
+          -5.45,
+          4.32
+        ],
+        "p_value": 0.753825
+      }
+    },
+    "comparison": {
+      "model_a": "gpt-6.3-astra",
+      "model_b": "gpt-6.1-sol",
+      "delta_pp": 0.32,
+      "bootstrap_95_ci_pp": [
+        -2.91,
+        3.55
+      ],
+      "perm_p_value": 0.850915,
+      "mcnemar_p_value": 1.0
+    }
+  },
+  "pubmedqa_deepeval": {
+    "pubmedqa": {
+      "n_samples": 220,
+      "models": {
+        "gpt-6.3-astra": {
+          "accuracy_pct": 70.0,
+          "macro_f1_pct": 63.96,
+          "by_class": {
+            "yes": {
+              "n": 122,
+              "acc_pct": 69.67
+            },
+            "no": {
+              "n": 74,
+              "acc_pct": 74.32
+            },
+            "maybe": {
+              "n": 24,
+              "acc_pct": 58.33
+            }
+          },
+          "top_confusions": {
+            "yes->maybe": 35,
+            "no->maybe": 15,
+            "maybe->yes": 7
+          }
+        },
+        "gpt-6.1-sol": {
+          "accuracy_pct": 67.73,
+          "macro_f1_pct": 61.82,
+          "by_class": {
+            "yes": {
+              "n": 122,
+              "acc_pct": 66.39
+            },
+            "no": {
+              "n": 74,
+              "acc_pct": 74.32
+            },
+            "maybe": {
+              "n": 24,
+              "acc_pct": 54.17
+            }
+          },
+          "top_confusions": {
+            "yes->maybe": 37,
+            "no->maybe": 16,
+            "maybe->yes": 8
+          }
+        }
+      },
+      "comparison": {
+        "model_a": "gpt-6.3-astra",
+        "model_b": "gpt-6.1-sol",
+        "delta_pp": 2.27,
+        "bootstrap_95_ci_pp": [
+          -1.82,
+          6.36
+        ],
+        "bootstrap_p_value": 0.411359,
+        "mcnemar_p_value": 0.404873,
+        "discordant": {
+          "a_only": 14,
+          "b_only": 9
+        }
+      }
+    },
+    "deepeval": {
+      "judge_model": "gpt-6.2-astra",
+      "models": {
+        "gpt-6.3-astra": {
+          "n_rag_cases": 20,
+          "n_tool_cases": 12,
+          "faithfulness_mean": 1.0,
+          "faithfulness_pass_rate_pct": 100.0,
+          "hallucination_mean": 1.0,
+          "hallucination_pass_rate_pct": 100.0,
+          "biomed_geval_mean": 0.785,
+          "biomed_geval_pass_rate_pct": 85.0,
+          "tool_correctness_mean": 1.0,
+          "tool_name_exact_pct": 100.0,
+          "tool_pass_rate_pct": 100.0,
+          "n_flagged_failures": 9
+        },
+        "gpt-6.1-sol": {
+          "n_rag_cases": 20,
+          "n_tool_cases": 12,
+          "faithfulness_mean": 0.99,
+          "faithfulness_pass_rate_pct": 100.0,
+          "hallucination_mean": 0.9833,
+          "hallucination_pass_rate_pct": 100.0,
+          "biomed_geval_mean": 0.775,
+          "biomed_geval_pass_rate_pct": 85.0,
+          "tool_correctness_mean": 1.0,
+          "tool_name_exact_pct": 100.0,
+          "tool_pass_rate_pct": 100.0,
+          "n_flagged_failures": 10
+        }
+      }
+    }
+  },
+  "alpacaeval_2": {
+    "benchmark": "AlpacaEval 2.0 (Stratified + Position-Swap Audit)",
+    "model_a": "gpt-6.3-astra",
+    "model_b_baseline": "gpt-6.1-sol",
+    "judge_model": "gpt-6.2-astra",
+    "n_instructions": 200,
+    "n_judge_calls": 400,
+    "debiased_win_rate": {
+      "glm_spec": "alpaca_eval_length_controlled_minimal_unregularized",
+      "raw_win_rate_pct": 55.0,
+      "lc_win_rate_pct": 53.0,
+      "lc_win_rate_95_ci_pct": [
+        47.36,
+        58.76
+      ],
+      "length_bias_delta_pp": -2.0,
+      "beta_length": 1.8348,
+      "mean_len_model": 2334.4,
+      "mean_len_baseline": 2253.2
+    },
+    "order_ab_only": {
+      "glm_spec": "alpaca_eval_length_controlled_minimal_unregularized",
+      "raw_win_rate_pct": 50.5,
+      "lc_win_rate_pct": 47.61,
+      "lc_win_rate_95_ci_pct": [
+        40.36,
+        54.66
+      ],
+      "length_bias_delta_pp": -2.89,
+      "beta_length": 2.0856,
+      "mean_len_model": 2334.4,
+      "mean_len_baseline": 2253.2
+    },
+    "order_ba_only": {
+      "glm_spec": "alpaca_eval_length_controlled_minimal_unregularized",
+      "raw_win_rate_pct": 59.5,
+      "lc_win_rate_pct": 58.15,
+      "lc_win_rate_95_ci_pct": [
+        51.05,
+        65.52
+      ],
+      "length_bias_delta_pp": -1.35,
+      "beta_length": 1.6332,
+      "mean_len_model": 2334.4,
+      "mean_len_baseline": 2253.2
+    },
+    "position_bias": {
+      "n_pairs": 200,
+      "consistency_rate_pct": 64.0,
+      "position_flip_rate_pct": 36.0,
+      "first_slot_bias_flips": 27,
+      "second_slot_bias_flips": 45,
+      "cohens_kappa": 0.2786
+    },
+    "bootstrap_vs_50pct": {
+      "diff_from_50_pp": 5.0,
+      "ci_95_pp": [
+        49.5,
+        60.5
+      ],
+      "p_value": 0.09859
+    },
+    "by_source_dataset": {
+      "helpful_base": {
+        "n": 32,
+        "raw_win_rate_pct": 48.44,
+        "position_flip_rate_pct": 34.38
+      },
+      "koala": {
+        "n": 39,
+        "raw_win_rate_pct": 65.38,
+        "position_flip_rate_pct": 33.33
+      },
+      "oasst": {
+        "n": 47,
+        "raw_win_rate_pct": 41.49,
+        "position_flip_rate_pct": 40.43
+      },
+      "selfinstruct": {
+        "n": 62,
+        "raw_win_rate_pct": 56.45,
+        "position_flip_rate_pct": 38.71
+      },
+      "vicuna": {
+        "n": 20,
+        "raw_win_rate_pct": 72.5,
+        "position_flip_rate_pct": 25.0
+      }
+    }
+  },
+  "evalscope_perf": {
+    "models": {
+      "gpt-6.1-sol": {
+        "elapsed_s": 121.42,
+        "runs": [
+          {
+            "summary": {
+              "Test Duration (s)": 21.72,
+              "Concurrency": 1,
+              "Request Rate (req/s)": -1.0,
+              "Total Requests": 6,
+              "Success Requests": 6,
+              "Failed Requests": 0,
+              "Stream Requests": 6,
+              "Non-Stream Requests": 0,
+              "Req Throughput (req/s)": 0.2762,
+              "Avg Latency (s)": 3.6183,
+              "Avg Input Tokens": 36.0,
+              "Output Throughput (tok/s)": 31.9981,
+              "Total Throughput (tok/s)": 41.9429,
+              "Avg TTFT (ms)": 1355.21,
+              "Avg TPOT (ms)": 19.62,
+              "Avg ITL (ms)": 19.51,
+              "Avg Output Tokens": 115.8333,
+              "Input Throughput (tok/s)": 0.0,
+              "Avg Decoded Tok/Iter": 1.027,
+              "Spec. Accept Rate": 0.0263
+            },
+            "percentiles": [
+              {
+                "Percentiles": "min",
+                "Latency (s)": 3.2747,
+                "TTFT (ms)": 1275.3136,
+                "ITL (ms)": 0.0013,
+                "TPOT (ms)": 18.3094,
+                "Input tokens": 36.0,
+                "Output tokens": 104.0,
+                "Output (tok/s)": 30.8197,
+                "Total (tok/s)": 40.1624,
+                "Decode (tok/s)": 45.1291
+              },
+              {
+                "Percentiles": "1%",
+                "Latency (s)": 3.2747,
+                "TTFT (ms)": 1275.3136,
+                "ITL (ms)": 0.0017,
+                "TPOT (ms)": 18.3094,
+                "Input tokens": 36.0,
+                "Output tokens": 104.0,
+                "Output (tok/s)": 30.8197,
+                "Total (tok/s)": 40.1624,
+                "Decode (tok/s)": 45.1291
+              },
+              {
+                "Percentiles": "5%",
+                "Latency (s)": 3.2747,
+                "TTFT (ms)": 1275.3136,
+                "ITL (ms)": 0.0022,
+                "TPOT (ms)": 18.3094,
+                "Input tokens": 36.0,
+                "Output tokens": 104.0,
+                "Output (tok/s)": 30.8197,
+                "Total (tok/s)": 40.1624,
+                "Decode (tok/s)": 45.1291
+              },
+              {
+                "Percentiles": "10%",
+                "Latency (s)": 3.2747,
+                "TTFT (ms)": 1275.3136,
+                "ITL (ms)": 0.0025,
+                "TPOT (ms)": 18.3094,
+                "Input tokens": 36.0,
+                "Output tokens": 104.0,
+                "Output (tok/s)": 30.8197,
+                "Total (tok/s)": 40.1624,
+                "Decode (tok/s)": 45.1291
+              },
+              {
+                "Percentiles": "25%",
+                "Latency (s)": 3.3745,
+                "TTFT (ms)": 1280.2378,
+                "ITL (ms)": 0.0035,
+                "TPOT (ms)": 18.6914,
+                "Input tokens": 36.0,
+                "Output tokens": 105.0,
+                "Output (tok/s)": 31.5561,
+                "Total (tok/s)": 41.488,
+                "Decode (tok/s)": 50.3512
+              },
+              {
+                "Percentiles": "50%",
+                "Latency (s)": 3.5162,
+                "TTFT (ms)": 1328.5543,
+                "ITL (ms)": 0.0158,
+                "TPOT (ms)": 19.2247,
+                "Input tokens": 36.0,
+                "Output tokens": 114.0,
+                "Output (tok/s)": 32.0642,
+                "Total (tok/s)": 42.3402,
+                "Decode (tok/s)": 51.4193
+              },
+              {
+                "Percentiles": "75%",
+                "Latency (s)": 3.7317,
+                "TTFT (ms)": 1404.0886,
+                "ITL (ms)": 0.0865,
+                "TPOT (ms)": 19.8605,
+                "Input tokens": 36.0,
+                "Output tokens": 122.0,
+                "Output (tok/s)": 32.5078,
+                "Total (tok/s)": 42.6594,
+                "Decode (tok/s)": 53.5004
+              },
+              {
+                "Percentiles": "90%",
+                "Latency (s)": 4.183,
+                "TTFT (ms)": 1488.5965,
+                "ITL (ms)": 102.4226,
+                "TPOT (ms)": 22.1587,
+                "Input tokens": 36.0,
+                "Output tokens": 132.0,
+                "Output (tok/s)": 32.6931,
+                "Total (tok/s)": 43.0577,
+                "Decode (tok/s)": 54.6166
+              },
+              {
+                "Percentiles": "95%",
+                "Latency (s)": 4.183,
+                "TTFT (ms)": 1488.5965,
+                "ITL (ms)": 156.915,
+                "TPOT (ms)": 22.1587,
+                "Input tokens": 36.0,
+                "Output tokens": 132.0,
+                "Output (tok/s)": 32.6931,
+                "Total (tok/s)": 43.0577,
+                "Decode (tok/s)": 54.6166
+              },
+              {
+                "Percentiles": "99%",
+                "Latency (s)": 4.183,
+                "TTFT (ms)": 1488.5965,
+                "ITL (ms)": 244.8228,
+                "TPOT (ms)": 22.1587,
+                "Input tokens": 36.0,
+                "Output tokens": 132.0,
+                "Output (tok/s)": 32.6931,
+                "Total (tok/s)": 43.0577,
+                "Decode (tok/s)": 54.6166
+              },
+              {
+                "Percentiles": "max",
+                "Latency (s)": 4.183,
+                "TTFT (ms)": 1488.5965,
+                "ITL (ms)": 406.4193,
+                "TPOT (ms)": 22.1587,
+                "Input tokens": 36.0,
+                "Output tokens": 132.0,
+                "Output (tok/s)": 32.6931,
+                "Total (tok/s)": 43.0577,
+                "Decode (tok/s)": 54.6166
+              }
+            ],
+            "dir": "parallel_1_number_6"
+          },
+          {
+            "summary": {
+              "Test Duration (s)": 32.3696,
+              "Concurrency": 4,
+              "Request Rate (req/s)": -1.0,
+              "Total Requests": 16,
+              "Success Requests": 16,
+              "Failed Requests": 0,
+              "Stream Requests": 16,
+              "Non-Stream Requests": 0,
+              "Req Throughput (req/s)": 0.4943,
+              "Avg Latency (s)": 7.7205,
+              "Avg Input Tokens": 36.0,
+              "Output Throughput (tok/s)": 57.4612,
+              "Total Throughput (tok/s)": 75.2557,
+              "Avg TTFT (ms)": 5351.49,
+              "Avg TPOT (ms)": 20.52,
+              "Avg ITL (ms)": 20.25,
+              "Avg Output Tokens": 116.25,
+              "Input Throughput (tok/s)": 0.0,
+              "Avg Decoded Tok/Iter": 1.027,
+              "Spec. Accept Rate": 0.0263
+            },
+            "percentiles": [
+              {
+                "Percentiles": "min",
+                "Latency (s)": 3.16,
+                "TTFT (ms)": 1029.1086,
+                "ITL (ms)": 0.0012,
+                "TPOT (ms)": 19.0852,
+                "Input tokens": 36.0,
+                "Output tokens": 100.0,
+                "Output (tok/s)": 5.4719,
+                "Total (tok/s)": 7.348,
+                "Decode (tok/s)": 37.0823
+              },
+              {
+                "Percentiles": "1%",
+                "Latency (s)": 3.16,
+                "TTFT (ms)": 1029.1086,
+                "ITL (ms)": 0.0017,
+                "TPOT (ms)": 19.0852,
+                "Input tokens": 36.0,
+                "Output tokens": 100.0,
+                "Output (tok/s)": 5.4719,
+                "Total (tok/s)": 7.348,
+                "Decode (tok/s)": 37.0823
+              },
+              {
+                "Percentiles": "5%",
+                "Latency (s)": 3.16,
+                "TTFT (ms)": 1029.1086,
+                "ITL (ms)": 0.0022,
+                "TPOT (ms)": 19.0852,
+                "Input tokens": 36.0,
+                "Output tokens": 100.0,
+                "Output (tok/s)": 5.4719,
+                "Total (tok/s)": 7.348,
+                "Decode (tok/s)": 37.0823
+              },
+              {
+                "Percentiles": "10%",
+                "Latency (s)": 3.319,
+                "TTFT (ms)": 1159.4706,
+                "ITL (ms)": 0.0027,
+                "TPOT (ms)": 19.3704,
+                "Input tokens": 36.0,
+                "Output tokens": 102.0,
+                "Output (tok/s)": 5.9072,
+                "Total (tok/s)": 7.7248,
+                "Decode (tok/s)": 44.8669
+              },
+              {
+                "Percentiles": "25%",
+                "Latency (s)": 3.4503,
+                "TTFT (ms)": 1210.3177,
+                "ITL (ms)": 0.0037,
+                "TPOT (ms)": 19.5261,
+                "Input tokens": 36.0,
+                "Output tokens": 105.0,
+                "Output (tok/s)": 6.7922,
+                "Total (tok/s)": 8.6035,
+                "Decode (tok/s)": 48.9807
+              },
+              {
+                "Percentiles": "50%",
+                "Latency (s)": 3.7963,
+                "TTFT (ms)": 1391.1874,
+                "ITL (ms)": 0.0207,
+                "TPOT (ms)": 19.8908,
+                "Input tokens": 36.0,
+                "Output tokens": 114.0,
+                "Output (tok/s)": 28.3745,
+                "Total (tok/s)": 37.3349,
+                "Decode (tok/s)": 50.2272
+              },
+              {
+                "Percentiles": "75%",
+                "Latency (s)": 4.7351,
+                "TTFT (ms)": 1826.0479,
+                "ITL (ms)": 0.1294,
+                "TPOT (ms)": 20.2447,
+                "Input tokens": 36.0,
+                "Output tokens": 125.0,
+                "Output (tok/s)": 31.6459,
+                "Total (tok/s)": 42.133,
+                "Decode (tok/s)": 51.1573
+              },
+              {
+                "Percentiles": "90%",
+                "Latency (s)": 19.8063,
+                "TTFT (ms)": 17155.4234,
+                "ITL (ms)": 115.606,
+                "TPOT (ms)": 22.2882,
+                "Input tokens": 36.0,
+                "Output tokens": 129.0,
+                "Output (tok/s)": 34.5969,
+                "Total (tok/s)": 44.2518,
+                "Decode (tok/s)": 51.6252
+              },
+              {
+                "Percentiles": "95%",
+                "Latency (s)": 19.8756,
+                "TTFT (ms)": 17592.3737,
+                "ITL (ms)": 141.1142,
+                "TPOT (ms)": 26.967,
+                "Input tokens": 36.0,
+                "Output tokens": 135.0,
+                "Output (tok/s)": 36.2283,
+                "Total (tok/s)": 46.6621,
+                "Decode (tok/s)": 52.3966
+              },
+              {
+                "Percentiles": "99%",
+                "Latency (s)": 19.8756,
+                "TTFT (ms)": 17592.3737,
+                "ITL (ms)": 209.0167,
+                "TPOT (ms)": 26.967,
+                "Input tokens": 36.0,
+                "Output tokens": 135.0,
+                "Output (tok/s)": 36.2283,
+                "Total (tok/s)": 46.6621,
+                "Decode (tok/s)": 52.3966
+              },
+              {
+                "Percentiles": "max",
+                "Latency (s)": 19.8756,
+                "TTFT (ms)": 17592.3737,
+                "ITL (ms)": 936.8632,
+                "TPOT (ms)": 26.967,
+                "Input tokens": 36.0,
+                "Output tokens": 135.0,
+                "Output (tok/s)": 36.2283,
+                "Total (tok/s)": 46.6621,
+                "Decode (tok/s)": 52.3966
+              }
+            ],
+            "dir": "parallel_4_number_16"
+          },
+          {
+            "summary": {
+              "Test Duration (s)": 48.3872,
+              "Concurrency": 8,
+              "Request Rate (req/s)": -1.0,
+              "Total Requests": 24,
+              "Success Requests": 16,
+              "Failed Requests": 8,
+              "Stream Requests": 24,
+              "Non-Stream Requests": 0,
+              "Req Throughput (req/s)": 0.3307,
+              "Avg Latency (s)": 5.3323,
+              "Avg Input Tokens": 36.0,
+              "Output Throughput (tok/s)": 37.2412,
+              "Total Throughput (tok/s)": 49.1452,
+              "Avg TTFT (ms)": 3217.44,
+              "Avg TPOT (ms)": 18.94,
+              "Avg ITL (ms)": 18.84,
+              "Avg Output Tokens": 112.625,
+              "Input Throughput (tok/s)": 0.0,
+              "Avg Decoded Tok/Iter": 1.0277,
+              "Spec. Accept Rate": 0.027
+            },
+            "percentiles": [
+              {
+                "Percentiles": "min",
+                "Latency (s)": 3.6398,
+                "TTFT (ms)": 1285.3172,
+                "ITL (ms)": 0.0011,
+                "TPOT (ms)": 5.6825,
+                "Input tokens": 36.0,
+                "Output tokens": 101.0,
+                "Output (tok/s)": 8.9902,
+                "Total (tok/s)": 12.0435,
+                "Decode (tok/s)": 44.7926
+              },
+              {
+                "Percentiles": "1%",
+                "Latency (s)": 3.6398,
+                "TTFT (ms)": 1285.3172,
+                "ITL (ms)": 0.0015,
+                "TPOT (ms)": 5.6825,
+                "Input tokens": 36.0,
+                "Output tokens": 101.0,
+                "Output (tok/s)": 8.9902,
+                "Total (tok/s)": 12.0435,
+                "Decode (tok/s)": 44.7926
+              },
+              {
+                "Percentiles": "5%",
+                "Latency (s)": 3.6398,
+                "TTFT (ms)": 1285.3172,
+                "ITL (ms)": 0.0022,
+                "TPOT (ms)": 5.6825,
+                "Input tokens": 36.0,
+                "Output tokens": 101.0,
+                "Output (tok/s)": 8.9902,
+                "Total (tok/s)": 12.0435,
+                "Decode (tok/s)": 44.7926
+              },
+              {
+                "Percentiles": "10%",
+                "Latency (s)": 3.8607,
+                "TTFT (ms)": 1785.7221,
+                "ITL (ms)": 0.0026,
+                "TPOT (ms)": 18.1308,
+                "Input tokens": 36.0,
+                "Output tokens": 105.0,
+                "Output (tok/s)": 9.3946,
+                "Total (tok/s)": 12.4414,
+                "Decode (tok/s)": 48.8336
+              },
+              {
+                "Percentiles": "25%",
+                "Latency (s)": 3.9388,
+                "TTFT (ms)": 1812.9489,
+                "ITL (ms)": 0.0041,
+                "TPOT (ms)": 19.3771,
+                "Input tokens": 36.0,
+                "Output tokens": 106.0,
+                "Output (tok/s)": 25.3049,
+                "Total (tok/s)": 33.4386,
+                "Decode (tok/s)": 49.9675
+              },
+              {
+                "Percentiles": "50%",
+                "Latency (s)": 4.1775,
+                "TTFT (ms)": 2019.9737,
+                "ITL (ms)": 0.027,
+                "TPOT (ms)": 19.7123,
+                "Input tokens": 36.0,
+                "Output tokens": 111.0,
+                "Output (tok/s)": 26.9619,
+                "Total (tok/s)": 35.766,
+                "Decode (tok/s)": 50.63
+              },
+              {
+                "Percentiles": "75%",
+                "Latency (s)": 4.426,
+                "TTFT (ms)": 2234.4142,
+                "ITL (ms)": 0.2237,
+                "TPOT (ms)": 19.9982,
+                "Input tokens": 36.0,
+                "Output tokens": 115.0,
+                "Output (tok/s)": 27.4789,
+                "Total (tok/s)": 35.9164,
+                "Decode (tok/s)": 51.5934
+              },
+              {
+                "Percentiles": "90%",
+                "Latency (s)": 11.7906,
+                "TTFT (ms)": 9615.5567,
+                "ITL (ms)": 115.9244,
+                "TPOT (ms)": 20.4777,
+                "Input tokens": 36.0,
+                "Output tokens": 125.0,
+                "Output (tok/s)": 29.5466,
+                "Total (tok/s)": 37.8566,
+                "Decode (tok/s)": 55.1548
+              },
+              {
+                "Percentiles": "95%",
+                "Latency (s)": 11.8154,
+                "TTFT (ms)": 9746.9236,
+                "ITL (ms)": 141.4128,
+                "TPOT (ms)": 22.3251,
+                "Input tokens": 36.0,
+                "Output tokens": 128.0,
+                "Output (tok/s)": 32.9686,
+                "Total (tok/s)": 42.8592,
+                "Decode (tok/s)": 175.98
+              },
+              {
+                "Percentiles": "99%",
+                "Latency (s)": 11.8154,
+                "TTFT (ms)": 9746.9236,
+                "ITL (ms)": 208.5524,
+                "TPOT (ms)": 22.3251,
+                "Input tokens": 36.0,
+                "Output tokens": 128.0,
+                "Output (tok/s)": 32.9686,
+                "Total (tok/s)": 42.8592,
+                "Decode (tok/s)": 175.98
+              },
+              {
+                "Percentiles": "max",
+                "Latency (s)": 11.8154,
+                "TTFT (ms)": 9746.9236,
+                "ITL (ms)": 455.8125,
+                "TPOT (ms)": 22.3251,
+                "Input tokens": 36.0,
+                "Output tokens": 128.0,
+                "Output (tok/s)": 32.9686,
+                "Total (tok/s)": 42.8592,
+                "Decode (tok/s)": 175.98
+              }
+            ],
+            "dir": "parallel_8_number_24"
+          }
+        ]
+      },
+      "gpt-6.3-astra": {
+        "elapsed_s": 124.02,
+        "runs": [
+          {
+            "summary": {
+              "Test Duration (s)": 22.0573,
+              "Concurrency": 1,
+              "Request Rate (req/s)": -1.0,
+              "Total Requests": 6,
+              "Success Requests": 6,
+              "Failed Requests": 0,
+              "Stream Requests": 6,
+              "Non-Stream Requests": 0,
+              "Req Throughput (req/s)": 0.272,
+              "Avg Latency (s)": 3.6757,
+              "Avg Input Tokens": 36.0,
+              "Output Throughput (tok/s)": 31.1461,
+              "Total Throughput (tok/s)": 40.9388,
+              "Avg TTFT (ms)": 1389.99,
+              "Avg TPOT (ms)": 20.15,
+              "Avg ITL (ms)": 20.08,
+              "Avg Output Tokens": 114.5,
+              "Input Throughput (tok/s)": 0.0,
+              "Avg Decoded Tok/Iter": 1.0275,
+              "Spec. Accept Rate": 0.0268
+            },
+            "percentiles": [
+              {
+                "Percentiles": "min",
+                "Latency (s)": 3.186,
+                "TTFT (ms)": 1202.8774,
+                "ITL (ms)": 0.0011,
+                "TPOT (ms)": 19.3845,
+                "Input tokens": 36.0,
+                "Output tokens": 102.0,
+                "Output (tok/s)": 28.6929,
+                "Total (tok/s)": 38.4376,
+                "Decode (tok/s)": 45.8835
+              },
+              {
+                "Percentiles": "1%",
+                "Latency (s)": 3.186,
+                "TTFT (ms)": 1202.8774,
+                "ITL (ms)": 0.0015,
+                "TPOT (ms)": 19.3845,
+                "Input tokens": 36.0,
+                "Output tokens": 102.0,
+                "Output (tok/s)": 28.6929,
+                "Total (tok/s)": 38.4376,
+                "Decode (tok/s)": 45.8835
+              },
+              {
+                "Percentiles": "5%",
+                "Latency (s)": 3.186,
+                "TTFT (ms)": 1202.8774,
+                "ITL (ms)": 0.0021,
+                "TPOT (ms)": 19.3845,
+                "Input tokens": 36.0,
+                "Output tokens": 102.0,
+                "Output (tok/s)": 28.6929,
+                "Total (tok/s)": 38.4376,
+                "Decode (tok/s)": 45.8835
+              },
+              {
+                "Percentiles": "10%",
+                "Latency (s)": 3.186,
+                "TTFT (ms)": 1202.8774,
+                "ITL (ms)": 0.0024,
+                "TPOT (ms)": 19.3845,
+                "Input tokens": 36.0,
+                "Output tokens": 102.0,
+                "Output (tok/s)": 28.6929,
+                "Total (tok/s)": 38.4376,
+                "Decode (tok/s)": 45.8835
+              },
+              {
+                "Percentiles": "25%",
+                "Latency (s)": 3.5012,
+                "TTFT (ms)": 1255.9171,
+                "ITL (ms)": 0.0032,
+                "TPOT (ms)": 19.4393,
+                "Input tokens": 36.0,
+                "Output tokens": 106.0,
+                "Output (tok/s)": 29.9744,
+                "Total (tok/s)": 40.0592,
+                "Decode (tok/s)": 48.1152
+              },
+              {
+                "Percentiles": "50%",
+                "Latency (s)": 3.5697,
+                "TTFT (ms)": 1366.6713,
+                "ITL (ms)": 0.0204,
+                "TPOT (ms)": 19.6347,
+                "Input tokens": 36.0,
+                "Output tokens": 107.0,
+                "Output (tok/s)": 31.1734,
+                "Total (tok/s)": 40.5254,
+                "Decode (tok/s)": 50.418
+              },
+              {
+                "Percentiles": "75%",
+                "Latency (s)": 3.8494,
+                "TTFT (ms)": 1520.4997,
+                "ITL (ms)": 0.0908,
+                "TPOT (ms)": 20.7834,
+                "Input tokens": 36.0,
+                "Output tokens": 120.0,
+                "Output (tok/s)": 32.0152,
+                "Total (tok/s)": 41.8458,
+                "Decode (tok/s)": 51.4422
+              },
+              {
+                "Percentiles": "90%",
+                "Latency (s)": 4.2537,
+                "TTFT (ms)": 1611.7035,
+                "ITL (ms)": 76.4953,
+                "TPOT (ms)": 21.7943,
+                "Input tokens": 36.0,
+                "Output tokens": 142.0,
+                "Output (tok/s)": 33.3826,
+                "Total (tok/s)": 43.3147,
+                "Decode (tok/s)": 51.5876
+              },
+              {
+                "Percentiles": "95%",
+                "Latency (s)": 4.2537,
+                "TTFT (ms)": 1611.7035,
+                "ITL (ms)": 152.5384,
+                "TPOT (ms)": 21.7943,
+                "Input tokens": 36.0,
+                "Output tokens": 142.0,
+                "Output (tok/s)": 33.3826,
+                "Total (tok/s)": 43.3147,
+                "Decode (tok/s)": 51.5876
+              },
+              {
+                "Percentiles": "99%",
+                "Latency (s)": 4.2537,
+                "TTFT (ms)": 1611.7035,
+                "ITL (ms)": 354.8952,
+                "TPOT (ms)": 21.7943,
+                "Input tokens": 36.0,
+                "Output tokens": 142.0,
+                "Output (tok/s)": 33.3826,
+                "Total (tok/s)": 43.3147,
+                "Decode (tok/s)": 51.5876
+              },
+              {
+                "Percentiles": "max",
+                "Latency (s)": 4.2537,
+                "TTFT (ms)": 1611.7035,
+                "ITL (ms)": 617.0595,
+                "TPOT (ms)": 21.7943,
+                "Input tokens": 36.0,
+                "Output tokens": 142.0,
+                "Output (tok/s)": 33.3826,
+                "Total (tok/s)": 43.3147,
+                "Decode (tok/s)": 51.5876
+              }
+            ],
+            "dir": "parallel_1_number_6"
+          },
+          {
+            "summary": {
+              "Test Duration (s)": 32.867,
+              "Concurrency": 4,
+              "Request Rate (req/s)": -1.0,
+              "Total Requests": 16,
+              "Success Requests": 16,
+              "Failed Requests": 0,
+              "Stream Requests": 16,
+              "Non-Stream Requests": 0,
+              "Req Throughput (req/s)": 0.4868,
+              "Avg Latency (s)": 7.7916,
+              "Avg Input Tokens": 36.0,
+              "Output Throughput (tok/s)": 55.3747,
+              "Total Throughput (tok/s)": 72.8999,
+              "Avg TTFT (ms)": 5572.09,
+              "Avg TPOT (ms)": 19.67,
+              "Avg ITL (ms)": 19.57,
+              "Avg Output Tokens": 113.75,
+              "Input Throughput (tok/s)": 0.0,
+              "Avg Decoded Tok/Iter": 1.0275,
+              "Spec. Accept Rate": 0.0267
+            },
+            "percentiles": [
+              {
+                "Percentiles": "min",
+                "Latency (s)": 3.0191,
+                "TTFT (ms)": 1010.9039,
+                "ITL (ms)": 0.0013,
+                "TPOT (ms)": 18.0953,
+                "Input tokens": 36.0,
+                "Output tokens": 103.0,
+                "Output (tok/s)": 5.8795,
+                "Total (tok/s)": 7.6886,
+                "Decode (tok/s)": 45.5809
+              },
+              {
+                "Percentiles": "1%",
+                "Latency (s)": 3.0191,
+                "TTFT (ms)": 1010.9039,
+                "ITL (ms)": 0.0015,
+                "TPOT (ms)": 18.0953,
+                "Input tokens": 36.0,
+                "Output tokens": 103.0,
+                "Output (tok/s)": 5.8795,
+                "Total (tok/s)": 7.6886,
+                "Decode (tok/s)": 45.5809
+              },
+              {
+                "Percentiles": "5%",
+                "Latency (s)": 3.0191,
+                "TTFT (ms)": 1010.9039,
+                "ITL (ms)": 0.0022,
+                "TPOT (ms)": 18.0953,
+                "Input tokens": 36.0,
+                "Output tokens": 103.0,
+                "Output (tok/s)": 5.8795,
+                "Total (tok/s)": 7.6886,
+                "Decode (tok/s)": 45.5809
+              },
+              {
+                "Percentiles": "10%",
+                "Latency (s)": 3.1247,
+                "TTFT (ms)": 1021.8163,
+                "ITL (ms)": 0.0028,
+                "TPOT (ms)": 18.1817,
+                "Input tokens": 36.0,
+                "Output tokens": 104.0,
+                "Output (tok/s)": 5.9789,
+                "Total (tok/s)": 7.8186,
+                "Decode (tok/s)": 47.5759
+              },
+              {
+                "Percentiles": "25%",
+                "Latency (s)": 3.3062,
+                "TTFT (ms)": 1197.4257,
+                "ITL (ms)": 0.0047,
+                "TPOT (ms)": 19.3489,
+                "Input tokens": 36.0,
+                "Output tokens": 105.0,
+                "Output (tok/s)": 6.3429,
+                "Total (tok/s)": 8.1304,
+                "Decode (tok/s)": 50.4483
+              },
+              {
+                "Percentiles": "50%",
+                "Latency (s)": 3.5856,
+                "TTFT (ms)": 1491.056,
+                "ITL (ms)": 0.0295,
+                "TPOT (ms)": 19.5776,
+                "Input tokens": 36.0,
+                "Output tokens": 112.0,
+                "Output (tok/s)": 28.3898,
+                "Total (tok/s)": 37.5151,
+                "Decode (tok/s)": 51.0706
+              },
+              {
+                "Percentiles": "75%",
+                "Latency (s)": 5.9345,
+                "TTFT (ms)": 3595.4408,
+                "ITL (ms)": 0.1524,
+                "TPOT (ms)": 19.7672,
+                "Input tokens": 36.0,
+                "Output tokens": 119.0,
+                "Output (tok/s)": 31.7585,
+                "Total (tok/s)": 42.6472,
+                "Decode (tok/s)": 51.4704
+              },
+              {
+                "Percentiles": "90%",
+                "Latency (s)": 19.8997,
+                "TTFT (ms)": 17354.7661,
+                "ITL (ms)": 101.261,
+                "TPOT (ms)": 21.0191,
+                "Input tokens": 36.0,
+                "Output tokens": 125.0,
+                "Output (tok/s)": 34.2434,
+                "Total (tok/s)": 46.041,
+                "Decode (tok/s)": 55.0003
+              },
+              {
+                "Percentiles": "95%",
+                "Latency (s)": 20.3376,
+                "TTFT (ms)": 17807.4195,
+                "ITL (ms)": 150.7553,
+                "TPOT (ms)": 21.939,
+                "Input tokens": 36.0,
+                "Output tokens": 129.0,
+                "Output (tok/s)": 35.7373,
+                "Total (tok/s)": 46.5486,
+                "Decode (tok/s)": 55.263
+              },
+              {
+                "Percentiles": "99%",
+                "Latency (s)": 20.3376,
+                "TTFT (ms)": 17807.4195,
+                "ITL (ms)": 230.3075,
+                "TPOT (ms)": 21.939,
+                "Input tokens": 36.0,
+                "Output tokens": 129.0,
+                "Output (tok/s)": 35.7373,
+                "Total (tok/s)": 46.5486,
+                "Decode (tok/s)": 55.263
+              },
+              {
+                "Percentiles": "max",
+                "Latency (s)": 20.3376,
+                "TTFT (ms)": 17807.4195,
+                "ITL (ms)": 607.0633,
+                "TPOT (ms)": 21.939,
+                "Input tokens": 36.0,
+                "Output tokens": 129.0,
+                "Output (tok/s)": 35.7373,
+                "Total (tok/s)": 46.5486,
+                "Decode (tok/s)": 55.263
+              }
+            ],
+            "dir": "parallel_4_number_16"
+          },
+          {
+            "summary": {
+              "Test Duration (s)": 50.3003,
+              "Concurrency": 8,
+              "Request Rate (req/s)": -1.0,
+              "Total Requests": 24,
+              "Success Requests": 16,
+              "Failed Requests": 8,
+              "Stream Requests": 24,
+              "Non-Stream Requests": 0,
+              "Req Throughput (req/s)": 0.3181,
+              "Avg Latency (s)": 5.8128,
+              "Avg Input Tokens": 36.0,
+              "Output Throughput (tok/s)": 37.2562,
+              "Total Throughput (tok/s)": 48.7074,
+              "Avg TTFT (ms)": 3464.9,
+              "Avg TPOT (ms)": 20.22,
+              "Avg ITL (ms)": 19.74,
+              "Avg Output Tokens": 117.125,
+              "Input Throughput (tok/s)": 0.0,
+              "Avg Decoded Tok/Iter": 1.0267,
+              "Spec. Accept Rate": 0.026
+            },
+            "percentiles": [
+              {
+                "Percentiles": "min",
+                "Latency (s)": 3.3471,
+                "TTFT (ms)": 1374.693,
+                "ITL (ms)": 0.0013,
+                "TPOT (ms)": 18.259,
+                "Input tokens": 36.0,
+                "Output tokens": 103.0,
+                "Output (tok/s)": 9.0164,
+                "Total (tok/s)": 11.7671,
+                "Decode (tok/s)": 44.4224
+              },
+              {
+                "Percentiles": "1%",
+                "Latency (s)": 3.3471,
+                "TTFT (ms)": 1374.693,
+                "ITL (ms)": 0.0016,
+                "TPOT (ms)": 18.259,
+                "Input tokens": 36.0,
+                "Output tokens": 103.0,
+                "Output (tok/s)": 9.0164,
+                "Total (tok/s)": 11.7671,
+                "Decode (tok/s)": 44.4224
+              },
+              {
+                "Percentiles": "5%",
+                "Latency (s)": 3.3471,
+                "TTFT (ms)": 1374.693,
+                "ITL (ms)": 0.0022,
+                "TPOT (ms)": 18.259,
+                "Input tokens": 36.0,
+                "Output tokens": 103.0,
+                "Output (tok/s)": 9.0164,
+                "Total (tok/s)": 11.7671,
+                "Decode (tok/s)": 44.4224
+              },
+              {
+                "Percentiles": "10%",
+                "Latency (s)": 3.5946,
+                "TTFT (ms)": 1601.9965,
+                "ITL (ms)": 0.0025,
+                "TPOT (ms)": 19.2478,
+                "Input tokens": 36.0,
+                "Output tokens": 104.0,
+                "Output (tok/s)": 9.3741,
+                "Total (tok/s)": 12.21,
+                "Decode (tok/s)": 45.2594
+              },
+              {
+                "Percentiles": "25%",
+                "Latency (s)": 4.1617,
+                "TTFT (ms)": 1797.5031,
+                "ITL (ms)": 0.0034,
+                "TPOT (ms)": 19.346,
+                "Input tokens": 36.0,
+                "Output tokens": 110.0,
+                "Output (tok/s)": 25.3302,
+                "Total (tok/s)": 33.4067,
+                "Decode (tok/s)": 46.1049
+              },
+              {
+                "Percentiles": "50%",
+                "Latency (s)": 4.3209,
+                "TTFT (ms)": 1847.3795,
+                "ITL (ms)": 0.0195,
+                "TPOT (ms)": 19.7679,
+                "Input tokens": 36.0,
+                "Output tokens": 119.0,
+                "Output (tok/s)": 26.4316,
+                "Total (tok/s)": 35.03,
+                "Decode (tok/s)": 50.0508
+              },
+              {
+                "Percentiles": "75%",
+                "Latency (s)": 4.6958,
+                "TTFT (ms)": 2280.5015,
+                "ITL (ms)": 0.0773,
+                "TPOT (ms)": 20.401,
+                "Input tokens": 36.0,
+                "Output tokens": 121.0,
+                "Output (tok/s)": 28.8832,
+                "Total (tok/s)": 37.4765,
+                "Decode (tok/s)": 51.4171
+              },
+              {
+                "Percentiles": "90%",
+                "Latency (s)": 12.6945,
+                "TTFT (ms)": 10336.9164,
+                "ITL (ms)": 101.8085,
+                "TPOT (ms)": 22.0948,
+                "Input tokens": 36.0,
+                "Output tokens": 129.0,
+                "Output (tok/s)": 30.1507,
+                "Total (tok/s)": 38.9469,
+                "Decode (tok/s)": 51.9539
+              },
+              {
+                "Percentiles": "95%",
+                "Latency (s)": 13.0873,
+                "TTFT (ms)": 10787.2652,
+                "ITL (ms)": 142.419,
+                "TPOT (ms)": 22.5112,
+                "Input tokens": 36.0,
+                "Output tokens": 132.0,
+                "Output (tok/s)": 30.7731,
+                "Total (tok/s)": 41.5287,
+                "Decode (tok/s)": 54.7675
+              },
+              {
+                "Percentiles": "99%",
+                "Latency (s)": 13.0873,
+                "TTFT (ms)": 10787.2652,
+                "ITL (ms)": 261.4817,
+                "TPOT (ms)": 22.5112,
+                "Input tokens": 36.0,
+                "Output tokens": 132.0,
+                "Output (tok/s)": 30.7731,
+                "Total (tok/s)": 41.5287,
+                "Decode (tok/s)": 54.7675
+              },
+              {
+                "Percentiles": "max",
+                "Latency (s)": 13.0873,
+                "TTFT (ms)": 10787.2652,
+                "ITL (ms)": 1136.6184,
+                "TPOT (ms)": 22.5112,
+                "Input tokens": 36.0,
+                "Output tokens": 132.0,
+                "Output (tok/s)": 30.7731,
+                "Total (tok/s)": 41.5287,
+                "Decode (tok/s)": 54.7675
+              }
+            ],
+            "dir": "parallel_8_number_24"
+          }
+        ]
+      }
+    }
+  },
+  "proxy_telemetry": {
+    "total_requests": 5145,
+    "cache_hits": 114,
+    "live_requests": 5031,
+    "failed_requests": 798,
+    "total_retries": 10107,
+    "prompt_tokens": 1625377,
+    "completion_tokens": 1792672,
+    "reasoning_tokens": 1146117,
+    "n_live_ttft": 4233,
+    "n_live_tpot": 4233,
+    "ttft_p50_s": 3.8353,
+    "ttft_p95_s": 29.5724,
+    "tpot_p50_s": 0.0104,
+    "tpot_p95_s": 0.0206,
+    "latency_p50_s": 6.6063,
+    "latency_p95_s": 33.7038
+  },
+  "gpt_cross_review": {
+    "reviewer_model": "gpt-6.3-astra@medium",
+    "reviewed_files": [
+      "llm_eval_audit/config.py",
+      "llm_eval_audit/proxy.py",
+      "llm_eval_audit/extractor.py",
+      "llm_eval_audit/stats.py",
+      "llm_eval_audit/gpqa_audit.py"
+    ],
+    "elapsed_s": 132.99,
+    "usage": {
+      "prompt_tokens": 23170,
+      "completion_tokens": 4723,
+      "total_tokens": 27893,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1539
+      }
+    },
+    "review": {
+      "overall_verdict": "NEEDS_WORK",
+      "summary": "The suite contains useful defensive mechanisms, including strict JSONL schema checks, cache versioning, paired-item alignment attempts, and generally appropriate core formulas for Fleiss' and Cohen's kappa. However, several protocol-semantic gaps, incomplete-stream handling flaws, extractor misclassification risks, and insufficient benchmark alignment validation can materially change evaluation results or expose misleading significance and harmonization conclusions.",
+      "findings": [
+        {
+          "id": "CR-01",
+          "severity": "HIGH",
+          "file": "llm_eval_audit/proxy.py",
+          "title": "Streaming failures are converted into successful-looking responses",
+          "detail": "The streaming endpoint commits HTTP 200 before consuming the upstream stream. If JSON decoding fails, the upstream emits response.failed, the connection terminates early, or response.completed is absent, the generator's finally block records status 502 but the client may already have received ordinary chunks, a final finish chunk, and data: [DONE]. This makes incomplete or failed generations appear valid to downstream evaluators and prevents retrying after the response has been committed.",
+          "recommended_fix": "Buffer and validate the upstream stream until response.created/response.completed semantics are known before committing headers, or explicitly emit an SSE error event and omit the normal final chunk and [DONE] on failure. Track whether a terminal response.completed event was observed, catch JSON/SSE parsing errors, and make downstream clients able to distinguish incomplete streams."
+        },
+        {
+          "id": "CR-02",
+          "severity": "HIGH",
+          "file": "llm_eval_audit/proxy.py",
+          "title": "Chat parameters are included in cache keys but not implemented",
+          "detail": "The cache key includes stop, n, seed, presence_penalty, frequency_penalty, logprobs, top_logprobs, and user, but the translation does not forward most of these fields to the Responses API and the adapter always returns exactly one choice. Consequently, requests requesting n > 1, stop sequences, penalties, seed determinism, or logprobs do not satisfy the Chat Completions contract. The key separation hides the semantic failure rather than fixing it.",
+          "recommended_fix": "Either implement each supported parameter in the upstream payload and response conversion, including multiple choices, or reject unsupported parameters with a clear 400 response. Do not advertise cache correctness for parameters that are merely included in the key."
+        },
+        {
+          "id": "CR-03",
+          "severity": "MEDIUM",
+          "file": "llm_eval_audit/proxy.py",
+          "title": "Live and cached streaming behavior is not equivalent",
+          "detail": "Cached replay emits the entire text in one delta and replays completed tool calls as one chunk, while live streaming emits incremental deltas. More importantly, cached responses can be replayed with include_usage selected at request time even though the original request may not have requested usage, and the adapter does not preserve original streaming chunk boundaries or tool argument delta semantics. Consumers that depend on normal streaming behavior may therefore behave differently on cache hits.",
+          "recommended_fix": "Document cache replay as a semantic replay rather than a byte/protocol-equivalent stream, or persist normalized chunk events and replay them consistently. Store whether usage was available and only emit usage when valid. Add conformance tests for text, tool calls, empty content, usage, and cache-hit/cache-miss equivalence."
+        },
+        {
+          "id": "CR-04",
+          "severity": "MEDIUM",
+          "file": "llm_eval_audit/proxy.py",
+          "title": "Streaming retry policy is inconsistent and does not handle all retryable request failures",
+          "detail": "The non-streaming path retries a 400 after removing temperature/top_p for provider compatibility, but the streaming path does not. The streaming path retries only a subset of status codes and only before the response is returned; it does not distinguish retryable transport failures from non-retryable authentication or malformed-request failures. A provider that rejects temperature for a stream therefore behaves differently depending on the stream flag.",
+          "recommended_fix": "Centralize status classification and parameter fallback logic for both paths. Validate that a request is retry-safe before retrying, preserve the original error status for non-retryable failures, and explicitly document that mid-stream transport failures cannot be transparently retried without risking duplicate generation."
+        },
+        {
+          "id": "CR-05",
+          "severity": "MEDIUM",
+          "file": "llm_eval_audit/proxy.py",
+          "title": "Responses-to-Chat translation drops important message and generation semantics",
+          "detail": "System/developer multimodal content is flattened to text, assistant multimodal content is flattened, unsupported roles are treated as user messages, and response metadata such as refusal, annotations, structured output details, and some tool-call streaming information is discarded. Legacy /v1/completions also ignores several relevant fields, including n and stream semantics. These transformations can alter benchmark prompts and model outputs while still producing apparently valid responses.",
+          "recommended_fix": "Define a supported Chat Completions subset and reject unsupported roles/content/parameters rather than silently coercing them. Add golden translation tests for all supported message content types, tool-call histories, structured outputs, refusals, and legacy completion options."
+        },
+        {
+          "id": "CR-06",
+          "severity": "HIGH",
+          "file": "llm_eval_audit/gpqa_audit.py",
+          "title": "Fingerprint validation is not fail-closed for missing fingerprints",
+          "detail": "The alignment check only raises when two or more non-null fingerprints differ. If every framework omits fingerprints, or one framework omits its fingerprint, the audit reports fingerprint_verified=true and proceeds. It also does not verify that question text, gold answer, or valid choices agree across frameworks. This can compare different benchmark versions or silently use framework-specific gold labels.",
+          "recommended_fix": "Require a valid fingerprint for every record in every framework, validate its format, and require exact equality across all common qids. Also compare canonical question text, gold answer, domain, and valid choices where available; otherwise mark alignment as unverifiable and refuse significance analysis."
+        },
+        {
+          "id": "CR-07",
+          "severity": "HIGH",
+          "file": "llm_eval_audit/gpqa_audit.py",
+          "title": "Cross-model comparison silently analyzes only the intersection of qids",
+          "detail": "compare_models_on_gpqa uses the qid intersection and does not reject missing qids in either model. It also permits absent fingerprints and does not compare gold answers or question content. A model run with missing, filtered, or reordered items can therefore be compared on a selected subset without the result identifying the selection.",
+          "recommended_fix": "Require identical qid sets and complete fingerprints for both model runs before overall comparison. If subset analysis is intentional, expose the excluded qids, perform explicit missingness checks, and label the result as a restricted comparison."
+        },
+        {
+          "id": "CR-08",
+          "severity": "MEDIUM",
+          "file": "llm_eval_audit/extractor.py",
+          "title": "Negation-window extraction can reject valid answers and attribute false extraction misses",
+          "detail": "_is_negated_match searches an unstructured 40-character window for words such as wrong, incorrect, except, eliminate, and rule out. A valid final declaration can be rejected because an earlier sentence in the same window discusses a distractor, for example, \"B is wrong; therefore the correct answer is C.\" The same heuristic is applied to Yes/No/Maybe and can suppress valid decisions after explanatory text.",
+          "recommended_fix": "Parse answer declarations as bounded grammatical spans rather than using any negation keyword in a character window. Add positive and negative regression tests for distractor discussions, \"except\" questions, quoted text, nested explanations, and multiple candidate declarations. Return an explicit ambiguous result when the grammar cannot disambiguate."
+        },
+        {
+          "id": "CR-09",
+          "severity": "MEDIUM",
+          "file": "llm_eval_audit/extractor.py",
+          "title": "Extractor confidence and ambiguity policy can select a later unsupported candidate",
+          "detail": "Within the first matching explicit pattern, the implementation returns the last candidate even when multiple different letters occur, merely setting ambiguous=true. Downstream audit code still treats that selected answer as a normal prediction. Thus a response containing multiple answer declarations can be scored as correct based on an arbitrary last match rather than being excluded or flagged.",
+          "recommended_fix": "Treat multiple distinct candidates as unparsed/ambiguous unless a formally specified final-answer rule uniquely resolves them. Propagate ambiguous=true into scoring and report separate ambiguous-extraction rates instead of converting ambiguity into correctness."
+        },
+        {
+          "id": "CR-10",
+          "severity": "MEDIUM",
+          "file": "llm_eval_audit/stats.py",
+          "title": "Paired sign-flip p-value is not generally valid for the stated null",
+          "detail": "The implementation describes the test as testing H0: E[A-B]=0, but random sign flipping requires a stronger symmetry or exchangeability assumption for the paired differences under the null. For arbitrary continuous scores, zero mean alone does not justify the sign-flip distribution. For binary correctness, McNemar's test is the more direct paired test and the sign-flip test is not equivalent to the exact conditional binomial test.",
+          "recommended_fix": "Change the documented null and assumptions to a symmetric-difference randomization null, or use a method valid for the intended null. For paired binary accuracy, report McNemar as the primary test. For continuous scores, consider a paired permutation test only with justified exchangeability, a studentized bootstrap, or a pre-specified model-based test."
+        },
+        {
+          "id": "CR-11",
+          "severity": "MEDIUM",
+          "file": "llm_eval_audit/stats.py",
+          "title": "Statistical input validation is incomplete",
+          "detail": "paired_bootstrap_ci does not validate n_resamples > 0, finite numeric inputs, or score bounds where binary scores are expected. n_resamples=0 fails later in np.quantile with an opaque error, and NaN or infinity can propagate into all reported estimates. length_controlled_win_rate similarly accepts preferences outside [0,1], non-finite values, and invalid lengths.",
+          "recommended_fix": "Validate positive integer resample counts, finite values, and domain constraints before computation. Raise clear ValueError messages and record the effective sample size. For preferences, enforce 0 <= p <= 1 and finite nonnegative lengths."
+        },
+        {
+          "id": "CR-12",
+          "severity": "MEDIUM",
+          "file": "llm_eval_audit/stats.py",
+          "title": "AlpacaEval 2.0 compatibility is not demonstrated and likely differs in scaling",
+          "detail": "The LC GLM uses np.std(delta, ddof=1), while common AlpacaEval implementations use the population standard deviation for the length-difference normalization. The fallback to C=1e4 is also not the claimed unregularized specification and can materially affect the intercept under separation. Returning a degenerate CI for n < 5 is not a valid 95% confidence interval.",
+          "recommended_fix": "Pin and test against the exact AlpacaEval 2.0 reference implementation, including standard-deviation convention, design matrix, weighting, solver, separation handling, and prediction point. Report undefined or unavailable CI for insufficient samples rather than a fabricated point-mass interval."
+        },
+        {
+          "id": "CR-13",
+          "severity": "LOW",
+          "file": "llm_eval_audit/stats.py",
+          "title": "McNemar statistic is not consistently defined across methods",
+          "detail": "For exact McNemar, statistic is reported as min(n10,n01), while for the continuity-corrected chi-square branch it is the corrected chi-square statistic. These are different quantities and are not directly comparable in output tables. The disc < 25 cutoff is also an arbitrary policy rather than a generally justified exact-versus-asymptotic threshold.",
+          "recommended_fix": "Expose separate fields for discordant counts and the test statistic appropriate to each method, or report the statistic as null/undefined for the exact branch. Make the threshold configurable and document the rationale, or consistently use exact McNemar for small discordant counts."
+        },
+        {
+          "id": "CR-14",
+          "severity": "MEDIUM",
+          "file": "llm_eval_audit/gpqa_audit.py",
+          "title": "Harmonized scoring uses framework-specific gold values without consistency checks",
+          "detail": "Each framework's record supplies its own gold value, and harm_ok is computed against that value. Even with matching qids, differing option order, answer labels, or benchmark revisions can produce apparently valid framework-specific harmonized accuracies and agreement statistics. The fingerprint check does not protect against this when fingerprints are absent or only partially populated.",
+          "recommended_fix": "Construct one canonical gold-answer and choice-order table from an independently versioned benchmark manifest, validate every framework record against it, and refuse scoring on conflicts. Include benchmark version and manifest hash in the audit output."
+        },
+        {
+          "id": "CR-15",
+          "severity": "LOW",
+          "file": "llm_eval_audit/config.py",
+          "title": "Secret redaction is heuristic and incomplete",
+          "detail": "redact_secrets does not comprehensively redact arbitrary API-key formats, secrets in single-quoted or non-JSON header representations, URL query parameters with other common names, or secrets split across log fragments. The configured base URL is only host-redacted for non-local/non-OpenAI hosts, and credentials may remain in derived URLs if they do not match the narrow regex.",
+          "recommended_fix": "Avoid logging raw request URLs, headers, exception bodies, and configuration objects altogether. Use structured redaction of known secret values before formatting, redact all configured credential values including proxy tokens, and add tests covering URL userinfo, query strings, JSON, repr/log formats, multiline values, and provider-specific key formats."
+        },
+        {
+          "id": "CR-16",
+          "severity": "LOW",
+          "file": "llm_eval_audit/proxy.py",
+          "title": "External proxy authentication has operational secret exposure risks",
+          "detail": "The proxy bearer token is accepted as a command-line argument, which is commonly visible through process listings and shell history. Authentication uses direct string comparison and there is no rate limiting or constant-time comparison. Although the default loopback guard is useful, an externally bound proxy can expose the upstream API through a bearer token that may be operationally leaked.",
+          "recommended_fix": "Prefer an environment variable or protected secret file over a command-line token, use hmac.compare_digest for comparison, add rate limiting, and document TLS/reverse-proxy requirements. Never include the token in diagnostics or generated artifacts."
+        }
+      ]
+    }
+  }
+}

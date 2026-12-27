@@ -1,0 +1,153 @@
+{
+  "reviewer_model": "gpt-6.3-astra@medium",
+  "reviewed_files": [
+    "llm_eval_audit/config.py",
+    "llm_eval_audit/proxy.py",
+    "llm_eval_audit/extractor.py",
+    "llm_eval_audit/stats.py",
+    "llm_eval_audit/gpqa_audit.py"
+  ],
+  "elapsed_s": 132.99,
+  "usage": {
+    "prompt_tokens": 23170,
+    "completion_tokens": 4723,
+    "total_tokens": 27893,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1539
+    }
+  },
+  "review": {
+    "overall_verdict": "NEEDS_WORK",
+    "summary": "The suite contains useful defensive mechanisms, including strict JSONL schema checks, cache versioning, paired-item alignment attempts, and generally appropriate core formulas for Fleiss' and Cohen's kappa. However, several protocol-semantic gaps, incomplete-stream handling flaws, extractor misclassification risks, and insufficient benchmark alignment validation can materially change evaluation results or expose misleading significance and harmonization conclusions.",
+    "findings": [
+      {
+        "id": "CR-01",
+        "severity": "HIGH",
+        "file": "llm_eval_audit/proxy.py",
+        "title": "Streaming failures are converted into successful-looking responses",
+        "detail": "The streaming endpoint commits HTTP 200 before consuming the upstream stream. If JSON decoding fails, the upstream emits response.failed, the connection terminates early, or response.completed is absent, the generator's finally block records status 502 but the client may already have received ordinary chunks, a final finish chunk, and data: [DONE]. This makes incomplete or failed generations appear valid to downstream evaluators and prevents retrying after the response has been committed.",
+        "recommended_fix": "Buffer and validate the upstream stream until response.created/response.completed semantics are known before committing headers, or explicitly emit an SSE error event and omit the normal final chunk and [DONE] on failure. Track whether a terminal response.completed event was observed, catch JSON/SSE parsing errors, and make downstream clients able to distinguish incomplete streams."
+      },
+      {
+        "id": "CR-02",
+        "severity": "HIGH",
+        "file": "llm_eval_audit/proxy.py",
+        "title": "Chat parameters are included in cache keys but not implemented",
+        "detail": "The cache key includes stop, n, seed, presence_penalty, frequency_penalty, logprobs, top_logprobs, and user, but the translation does not forward most of these fields to the Responses API and the adapter always returns exactly one choice. Consequently, requests requesting n > 1, stop sequences, penalties, seed determinism, or logprobs do not satisfy the Chat Completions contract. The key separation hides the semantic failure rather than fixing it.",
+        "recommended_fix": "Either implement each supported parameter in the upstream payload and response conversion, including multiple choices, or reject unsupported parameters with a clear 400 response. Do not advertise cache correctness for parameters that are merely included in the key."
+      },
+      {
+        "id": "CR-03",
+        "severity": "MEDIUM",
+        "file": "llm_eval_audit/proxy.py",
+        "title": "Live and cached streaming behavior is not equivalent",
+        "detail": "Cached replay emits the entire text in one delta and replays completed tool calls as one chunk, while live streaming emits incremental deltas. More importantly, cached responses can be replayed with include_usage selected at request time even though the original request may not have requested usage, and the adapter does not preserve original streaming chunk boundaries or tool argument delta semantics. Consumers that depend on normal streaming behavior may therefore behave differently on cache hits.",
+        "recommended_fix": "Document cache replay as a semantic replay rather than a byte/protocol-equivalent stream, or persist normalized chunk events and replay them consistently. Store whether usage was available and only emit usage when valid. Add conformance tests for text, tool calls, empty content, usage, and cache-hit/cache-miss equivalence."
+      },
+      {
+        "id": "CR-04",
+        "severity": "MEDIUM",
+        "file": "llm_eval_audit/proxy.py",
+        "title": "Streaming retry policy is inconsistent and does not handle all retryable request failures",
+        "detail": "The non-streaming path retries a 400 after removing temperature/top_p for provider compatibility, but the streaming path does not. The streaming path retries only a subset of status codes and only before the response is returned; it does not distinguish retryable transport failures from non-retryable authentication or malformed-request failures. A provider that rejects temperature for a stream therefore behaves differently depending on the stream flag.",
+        "recommended_fix": "Centralize status classification and parameter fallback logic for both paths. Validate that a request is retry-safe before retrying, preserve the original error status for non-retryable failures, and explicitly document that mid-stream transport failures cannot be transparently retried without risking duplicate generation."
+      },
+      {
+        "id": "CR-05",
+        "severity": "MEDIUM",
+        "file": "llm_eval_audit/proxy.py",
+        "title": "Responses-to-Chat translation drops important message and generation semantics",
+        "detail": "System/developer multimodal content is flattened to text, assistant multimodal content is flattened, unsupported roles are treated as user messages, and response metadata such as refusal, annotations, structured output details, and some tool-call streaming information is discarded. Legacy /v1/completions also ignores several relevant fields, including n and stream semantics. These transformations can alter benchmark prompts and model outputs while still producing apparently valid responses.",
+        "recommended_fix": "Define a supported Chat Completions subset and reject unsupported roles/content/parameters rather than silently coercing them. Add golden translation tests for all supported message content types, tool-call histories, structured outputs, refusals, and legacy completion options."
+      },
+      {
+        "id": "CR-06",
+        "severity": "HIGH",
+        "file": "llm_eval_audit/gpqa_audit.py",
+        "title": "Fingerprint validation is not fail-closed for missing fingerprints",
+        "detail": "The alignment check only raises when two or more non-null fingerprints differ. If every framework omits fingerprints, or one framework omits its fingerprint, the audit reports fingerprint_verified=true and proceeds. It also does not verify that question text, gold answer, or valid choices agree across frameworks. This can compare different benchmark versions or silently use framework-specific gold labels.",
+        "recommended_fix": "Require a valid fingerprint for every record in every framework, validate its format, and require exact equality across all common qids. Also compare canonical question text, gold answer, domain, and valid choices where available; otherwise mark alignment as unverifiable and refuse significance analysis."
+      },
+      {
+        "id": "CR-07",
+        "severity": "HIGH",
+        "file": "llm_eval_audit/gpqa_audit.py",
+        "title": "Cross-model comparison silently analyzes only the intersection of qids",
+        "detail": "compare_models_on_gpqa uses the qid intersection and does not reject missing qids in either model. It also permits absent fingerprints and does not compare gold answers or question content. A model run with missing, filtered, or reordered items can therefore be compared on a selected subset without the result identifying the selection.",
+        "recommended_fix": "Require identical qid sets and complete fingerprints for both model runs before overall comparison. If subset analysis is intentional, expose the excluded qids, perform explicit missingness checks, and label the result as a restricted comparison."
+      },
+      {
+        "id": "CR-08",
+        "severity": "MEDIUM",
+        "file": "llm_eval_audit/extractor.py",
+        "title": "Negation-window extraction can reject valid answers and attribute false extraction misses",
+        "detail": "_is_negated_match searches an unstructured 40-character window for words such as wrong, incorrect, except, eliminate, and rule out. A valid final declaration can be rejected because an earlier sentence in the same window discusses a distractor, for example, \"B is wrong; therefore the correct answer is C.\" The same heuristic is applied to Yes/No/Maybe and can suppress valid decisions after explanatory text.",
+        "recommended_fix": "Parse answer declarations as bounded grammatical spans rather than using any negation keyword in a character window. Add positive and negative regression tests for distractor discussions, \"except\" questions, quoted text, nested explanations, and multiple candidate declarations. Return an explicit ambiguous result when the grammar cannot disambiguate."
+      },
+      {
+        "id": "CR-09",
+        "severity": "MEDIUM",
+        "file": "llm_eval_audit/extractor.py",
+        "title": "Extractor confidence and ambiguity policy can select a later unsupported candidate",
+        "detail": "Within the first matching explicit pattern, the implementation returns the last candidate even when multiple different letters occur, merely setting ambiguous=true. Downstream audit code still treats that selected answer as a normal prediction. Thus a response containing multiple answer declarations can be scored as correct based on an arbitrary last match rather than being excluded or flagged.",
+        "recommended_fix": "Treat multiple distinct candidates as unparsed/ambiguous unless a formally specified final-answer rule uniquely resolves them. Propagate ambiguous=true into scoring and report separate ambiguous-extraction rates instead of converting ambiguity into correctness."
+      },
+      {
+        "id": "CR-10",
+        "severity": "MEDIUM",
+        "file": "llm_eval_audit/stats.py",
+        "title": "Paired sign-flip p-value is not generally valid for the stated null",
+        "detail": "The implementation describes the test as testing H0: E[A-B]=0, but random sign flipping requires a stronger symmetry or exchangeability assumption for the paired differences under the null. For arbitrary continuous scores, zero mean alone does not justify the sign-flip distribution. For binary correctness, McNemar's test is the more direct paired test and the sign-flip test is not equivalent to the exact conditional binomial test.",
+        "recommended_fix": "Change the documented null and assumptions to a symmetric-difference randomization null, or use a method valid for the intended null. For paired binary accuracy, report McNemar as the primary test. For continuous scores, consider a paired permutation test only with justified exchangeability, a studentized bootstrap, or a pre-specified model-based test."
+      },
+      {
+        "id": "CR-11",
+        "severity": "MEDIUM",
+        "file": "llm_eval_audit/stats.py",
+        "title": "Statistical input validation is incomplete",
+        "detail": "paired_bootstrap_ci does not validate n_resamples > 0, finite numeric inputs, or score bounds where binary scores are expected. n_resamples=0 fails later in np.quantile with an opaque error, and NaN or infinity can propagate into all reported estimates. length_controlled_win_rate similarly accepts preferences outside [0,1], non-finite values, and invalid lengths.",
+        "recommended_fix": "Validate positive integer resample counts, finite values, and domain constraints before computation. Raise clear ValueError messages and record the effective sample size. For preferences, enforce 0 <= p <= 1 and finite nonnegative lengths."
+      },
+      {
+        "id": "CR-12",
+        "severity": "MEDIUM",
+        "file": "llm_eval_audit/stats.py",
+        "title": "AlpacaEval 2.0 compatibility is not demonstrated and likely differs in scaling",
+        "detail": "The LC GLM uses np.std(delta, ddof=1), while common AlpacaEval implementations use the population standard deviation for the length-difference normalization. The fallback to C=1e4 is also not the claimed unregularized specification and can materially affect the intercept under separation. Returning a degenerate CI for n < 5 is not a valid 95% confidence interval.",
+        "recommended_fix": "Pin and test against the exact AlpacaEval 2.0 reference implementation, including standard-deviation convention, design matrix, weighting, solver, separation handling, and prediction point. Report undefined or unavailable CI for insufficient samples rather than a fabricated point-mass interval."
+      },
+      {
+        "id": "CR-13",
+        "severity": "LOW",
+        "file": "llm_eval_audit/stats.py",
+        "title": "McNemar statistic is not consistently defined across methods",
+        "detail": "For exact McNemar, statistic is reported as min(n10,n01), while for the continuity-corrected chi-square branch it is the corrected chi-square statistic. These are different quantities and are not directly comparable in output tables. The disc < 25 cutoff is also an arbitrary policy rather than a generally justified exact-versus-asymptotic threshold.",
+        "recommended_fix": "Expose separate fields for discordant counts and the test statistic appropriate to each method, or report the statistic as null/undefined for the exact branch. Make the threshold configurable and document the rationale, or consistently use exact McNemar for small discordant counts."
+      },
+      {
+        "id": "CR-14",
+        "severity": "MEDIUM",
+        "file": "llm_eval_audit/gpqa_audit.py",
+        "title": "Harmonized scoring uses framework-specific gold values without consistency checks",
+        "detail": "Each framework's record supplies its own gold value, and harm_ok is computed against that value. Even with matching qids, differing option order, answer labels, or benchmark revisions can produce apparently valid framework-specific harmonized accuracies and agreement statistics. The fingerprint check does not protect against this when fingerprints are absent or only partially populated.",
+        "recommended_fix": "Construct one canonical gold-answer and choice-order table from an independently versioned benchmark manifest, validate every framework record against it, and refuse scoring on conflicts. Include benchmark version and manifest hash in the audit output."
+      },
+      {
+        "id": "CR-15",
+        "severity": "LOW",
+        "file": "llm_eval_audit/config.py",
+        "title": "Secret redaction is heuristic and incomplete",
+        "detail": "redact_secrets does not comprehensively redact arbitrary API-key formats, secrets in single-quoted or non-JSON header representations, URL query parameters with other common names, or secrets split across log fragments. The configured base URL is only host-redacted for non-local/non-OpenAI hosts, and credentials may remain in derived URLs if they do not match the narrow regex.",
+        "recommended_fix": "Avoid logging raw request URLs, headers, exception bodies, and configuration objects altogether. Use structured redaction of known secret values before formatting, redact all configured credential values including proxy tokens, and add tests covering URL userinfo, query strings, JSON, repr/log formats, multiline values, and provider-specific key formats."
+      },
+      {
+        "id": "CR-16",
+        "severity": "LOW",
+        "file": "llm_eval_audit/proxy.py",
+        "title": "External proxy authentication has operational secret exposure risks",
+        "detail": "The proxy bearer token is accepted as a command-line argument, which is commonly visible through process listings and shell history. Authentication uses direct string comparison and there is no rate limiting or constant-time comparison. Although the default loopback guard is useful, an externally bound proxy can expose the upstream API through a bearer token that may be operationally leaked.",
+        "recommended_fix": "Prefer an environment variable or protected secret file over a command-line token, use hmac.compare_digest for comparison, add rate limiting, and document TLS/reverse-proxy requirements. Never include the token in diagnostics or generated artifacts."
+      }
+    ]
+  }
+}

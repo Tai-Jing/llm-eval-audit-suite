@@ -1,0 +1,153 @@
+{
+  "reviewer_model": "gpt-6.2-astra@medium",
+  "reviewed_files": [
+    "llm_eval_audit/config.py",
+    "llm_eval_audit/proxy.py",
+    "llm_eval_audit/extractor.py",
+    "llm_eval_audit/stats.py",
+    "llm_eval_audit/gpqa_audit.py"
+  ],
+  "elapsed_s": 102.01,
+  "usage": {
+    "prompt_tokens": 18326,
+    "completion_tokens": 4819,
+    "total_tokens": 23145,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1615
+    }
+  },
+  "review": {
+    "overall_verdict": "NEEDS_WORK",
+    "summary": "The suite contains several high-impact protocol, caching, security, and benchmark-alignment defects that can silently change evaluated outputs or expose an unauthenticated upstream proxy. The core McNemar, Fleiss' kappa, and basic paired bootstrap implementations are broadly reasonable, but the bootstrap p-value, AlpacaEval-style length control, extraction attribution, and data validation require methodological correction before audit results should be treated as reliable.",
+    "findings": [
+      {
+        "id": "CR-01",
+        "severity": "HIGH",
+        "file": "llm_eval_audit/proxy.py",
+        "title": "Cache keys omit request semantics and can return incorrect completions",
+        "detail": "make_cache_key hashes the translated payload, but chat_request_to_responses_payload drops several Chat Completions parameters, including stop, n, logprobs, presence_penalty, frequency_penalty, seed, user, and potentially modality-related fields. Requests differing only in these parameters therefore share a cache entry and can receive a response generated for a different request. The key also does not include provider identity or a proxy/cache schema version.",
+        "recommended_fix": "Preserve supported request fields in the upstream payload or explicitly include every output-affecting original request field in a versioned cache envelope. Include provider/base URL, adapter version, and relevant generation defaults in the key. Add collision tests for every supported Chat Completions parameter."
+      },
+      {
+        "id": "CR-02",
+        "severity": "HIGH",
+        "file": "llm_eval_audit/proxy.py",
+        "title": "Streaming SSE parsing is not compliant with SSE framing",
+        "detail": "The parser processes only individual lines beginning with data: and attempts to JSON-decode each line independently. SSE permits multiple data: lines per event, comments, optional spaces after the colon, CRLF framing, and event payloads that require concatenation before JSON decoding. A fragmented or multiline JSON event is silently discarded, producing incomplete text, missing tool calls, incorrect usage, or an apparent successful response.",
+        "recommended_fix": "Implement an SSE event parser that buffers lines until a blank event separator, concatenates all data fields with newline semantics, accepts data:, data: , comments, and CRLF, and then parses the complete payload. Treat malformed or incomplete terminal events as upstream failures rather than silently continuing."
+      },
+      {
+        "id": "CR-03",
+        "severity": "HIGH",
+        "file": "llm_eval_audit/proxy.py",
+        "title": "Streaming requests have no retry policy and convert upstream failures into HTTP 200",
+        "detail": "_stream_upstream_as_chat_sse does not retry 429/5xx responses, timeouts, disconnects, or malformed streams, despite the module claiming exponential backoff with jitter. It yields an error object and [DONE] from a StreamingResponse, so clients receive HTTP 200 with an embedded error rather than an appropriate error status. Streaming failures also bypass telemetry and cache consistency handling.",
+        "recommended_fix": "Establish the upstream connection and classify retryable statuses before committing the downstream response when possible. Implement bounded retries for retry-safe requests, propagate cancellation, emit a standards-compatible error event with explicit failure metadata if the response has already started, record failed attempts, and never cache incomplete streams."
+      },
+      {
+        "id": "CR-04",
+        "severity": "HIGH",
+        "file": "llm_eval_audit/proxy.py",
+        "title": "SQLite connection is shared across concurrent async requests without serialization",
+        "detail": "ProxyStore uses one sqlite3 connection with check_same_thread=False and performs reads, writes, commits, and cursor operations from many concurrent request tasks without an asyncio lock or per-operation connection. check_same_thread=False removes an assertion; it does not make a connection safely reentrant. Concurrent commits can cause transaction errors, interleaved operations, or inconsistent telemetry/cache behavior under the advertised concurrency.",
+        "recommended_fix": "Use a dedicated connection per operation or a connection pool, enable an explicit busy timeout, and serialize writes with an asyncio lock. Prefer WAL plus short transactions and test with concurrent cache misses, telemetry writes, and shutdown cancellation."
+      },
+      {
+        "id": "CR-05",
+        "severity": "HIGH",
+        "file": "llm_eval_audit/proxy.py",
+        "title": "Cached streaming tool calls are silently dropped",
+        "detail": "The live streaming path can cache a response containing tool_calls, but _replay_cached_sse replays only message content and the final finish reason. It never emits cached tool_calls. A first live request and a subsequent cached request therefore have different API semantics, and tool-using clients may fail or execute no tool on cache hits.",
+        "recommended_fix": "Persist a normalized event representation or reconstruct tool-call delta chunks during replay, including stable index, id, type, function name, and arguments. Add equivalence tests comparing live and cached responses for text-only, tool-call-only, and mixed outputs."
+      },
+      {
+        "id": "CR-06",
+        "severity": "HIGH",
+        "file": "llm_eval_audit/proxy.py",
+        "title": "Proxy has no downstream authentication and can expose upstream credentials",
+        "detail": "The application accepts requests without authentication. Although the CLI defaults to 127.0.0.1, its --host option permits 0.0.0.0 or any interface, turning this into an unauthenticated relay backed by the configured API key. /v1/models, /v1/chat/completions, /v1/completions, and metrics are exposed to any reachable client.",
+        "recommended_fix": "Require an explicit downstream API key or mTLS for non-loopback binds, reject unsafe host configurations unless an auth secret is configured, and add rate limits and request-size limits. Document that the proxy must not be exposed publicly without authentication."
+      },
+      {
+        "id": "CR-07",
+        "severity": "MEDIUM",
+        "file": "llm_eval_audit/config.py",
+        "title": "Secret redaction is pattern-limited and does not cover general credential formats",
+        "detail": "redact_secrets only recognizes a narrow sk- token pattern and bearer tokens composed of a restricted character set. API keys containing characters such as slash, plus, equals, or other provider-specific prefixes can remain in errors or artifacts. It also does not redact credentials embedded in URLs, query parameters, JSON fields, or arbitrary configured secrets other than exact api_key replacement.",
+        "recommended_fix": "Use structured error handling that excludes Authorization headers and credential fields before serialization. Redact configured secrets exactly, URL userinfo and sensitive query parameters, and provider-specific token formats. Add adversarial tests for multiline errors, escaped JSON, URL credentials, and non-OpenAI key formats."
+      },
+      {
+        "id": "CR-08",
+        "severity": "MEDIUM",
+        "file": "llm_eval_audit/extractor.py",
+        "title": "Extraction can select quoted, negated, or non-answer text",
+        "detail": "The extractor searches the full response and chooses the last matching declaration. It does not distinguish the model's final answer from quoted prompt text, copied demonstrations, a later hypothetical, or negation such as \"the answer is not B\". The fallback and tail-parenthesis rules can also interpret ordinary prose or a parenthesized option mentioned in an explanation as the answer. This can create false recovery gains and misattribute framework failures.",
+        "recommended_fix": "Define a benchmark-specific answer grammar and require an answer region, such as a final-answer delimiter or final line, with explicit precedence and ambiguity rejection. Strip known prompt echoes, reject negated/hypothetical declarations, record all candidate matches and confidence, and classify multiple conflicting candidates as unparsed rather than selecting the last one."
+      },
+      {
+        "id": "CR-09",
+        "severity": "MEDIUM",
+        "file": "llm_eval_audit/extractor.py",
+        "title": "Yes/No/Maybe extraction is especially vulnerable to explanatory leakage",
+        "detail": "After explicit matches fail, extract_yes_no_maybe scans the last line and then the last 200 characters for any occurrence of yes, no, or maybe. Responses such as \"The answer is no; it may be yes under another interpretation\" or \"not maybe\" can be assigned based on an incidental final word. The method also does not return ambiguity or confidence, so downstream accuracy can be inflated by explanation text.",
+        "recommended_fix": "Require a standalone final decision field or a tightly bounded final-answer pattern, detect negation and competing decisions, and return an ambiguous/unparsed status when multiple candidates occur. Validate against adversarial PubMedQA-style responses before using it for harmonization."
+      },
+      {
+        "id": "CR-10",
+        "severity": "HIGH",
+        "file": "llm_eval_audit/gpqa_audit.py",
+        "title": "Framework and item alignment is assumed rather than verified",
+        "detail": "Records are keyed by integer qid and duplicate qids silently overwrite earlier rows. The audit intersects qid sets but never verifies question text, option text, option permutation, gold identity, or dataset version across frameworks. A shared qid can refer to a different item or differently ordered choices, and missing or duplicated records can be hidden by the intersection. Domain matching is also exact-string only.",
+        "recommended_fix": "Require unique qids, validate equal item fingerprints and dataset/version metadata, and explicitly map option identities across framework shuffles. Fail closed on mismatches and report excluded, duplicate, and missing items. Do not infer cross-framework comparability from qid alone."
+      },
+      {
+        "id": "CR-11",
+        "severity": "MEDIUM",
+        "file": "llm_eval_audit/gpqa_audit.py",
+        "title": "Comparison extraction ignores per-record valid-choice metadata and finish semantics",
+        "detail": "compare_models_on_gpqa calls extract_mcq_answer with the default A-D choices and does not pass finish_reason. More generally, audit_model_across_frameworks assumes every framework uses A-D despite the extractor supporting A-J, and native_correct is coerced with bool, making missing or non-boolean values silently false. These choices can produce artificial model differences or incorrect truncation/extraction attribution.",
+        "recommended_fix": "Load and validate valid_choices and finish_reason from each record, enforce boolean schema types, reject missing correctness fields, and use the benchmark's actual option cardinality. Include raw extraction candidates and schema-validation failures in the audit output."
+      },
+      {
+        "id": "CR-12",
+        "severity": "MEDIUM",
+        "file": "llm_eval_audit/stats.py",
+        "title": "Paired bootstrap p-value is not a robust calibrated two-sided test",
+        "detail": "The percentile bootstrap interval for paired differences is acceptable as a basic interval, but the p-value is computed from a centered bootstrap distribution without clearly defining the null resampling scheme. For bounded binary accuracies and small samples, this statistic can be poorly calibrated and is not equivalent to a standard paired permutation/randomization test or a bootstrap test under the null.",
+        "recommended_fix": "Label the result explicitly as a bootstrap-based heuristic, or implement a paired sign-flip/randomization test for the null of zero mean paired difference. For confidence intervals, consider BCa or studentized intervals and validate coverage and p-value calibration by simulation, especially for binary correctness data."
+      },
+      {
+        "id": "CR-13",
+        "severity": "HIGH",
+        "file": "llm_eval_audit/stats.py",
+        "title": "Length-controlled win rate is not a faithful AlpacaEval 2.0 implementation",
+        "detail": "The function uses an arbitrary sklearn LogisticRegression regularization value C=10 and tanh(delta/std_delta), then treats the regularized intercept as the counterfactual zero-length-difference win rate. AlpacaEval 2.0's LC methodology requires a specified model, length-difference transformation, tie treatment, and fitting procedure; changing the transformation and regularization changes the estimand. The docstring's claim of AlpacaEval compatibility is therefore not justified, and results may differ materially from the reference implementation.",
+        "recommended_fix": "Match the published AlpacaEval 2.0 implementation exactly, including length feature definition, standardization, tie handling, fitting/regularization, intercept interpretation, and filtering. Add parity tests against reference outputs and report confidence intervals or bootstrap uncertainty for LC_WR."
+      },
+      {
+        "id": "CR-14",
+        "severity": "LOW",
+        "file": "llm_eval_audit/stats.py",
+        "title": "Kappa edge cases and input validation are underspecified",
+        "detail": "fleiss_kappa_binary does not explicitly validate equal sequence lengths before column_stack and returns 1.0 for fewer than two frameworks regardless of item count. cohens_kappa returns 0.0 when expected agreement is one but observed agreement is not one, although the statistic is mathematically undefined in that case. These sentinel values can be misreported as substantive agreement.",
+        "recommended_fix": "Validate non-empty equal-length inputs and return an explicit undefined/null status for zero-denominator kappa cases. Require at least two raters and document the convention used for constant-label edge cases."
+      },
+      {
+        "id": "CR-15",
+        "severity": "MEDIUM",
+        "file": "llm_eval_audit/proxy.py",
+        "title": "Chat-to-Responses translation drops multimodal and structural message content",
+        "detail": "_flatten_content reduces content parts to text and discards images, audio, file references, message names, and other structured content. It also merges all system/developer messages into one instructions string and converts only the first item of a legacy prompt list. Evaluations using multimodal prompts, multiple legacy prompts, or role-sensitive formatting are not equivalent to the source API and can measure a different task.",
+        "recommended_fix": "Implement an explicit, tested mapping for all supported content types and roles, preserve message ordering and metadata, reject unsupported structures rather than silently flattening them, and add golden request/response tests for text, multimodal, tool, and legacy prompt inputs."
+      },
+      {
+        "id": "CR-16",
+        "severity": "MEDIUM",
+        "file": "llm_eval_audit/proxy.py",
+        "title": "Telemetry and cache-hit metrics are methodologically misleading",
+        "detail": "Cache hits are recorded with fabricated ttft_s and total_s values of 0.001 seconds, while summary latency distributions exclude all cache hits. Streaming failures are not recorded, and cached legacy completions do not record a cache-hit telemetry row. Consequently, aggregate request counts and latency/throughput metrics are not internally comparable across paths.",
+        "recommended_fix": "Separate live and cache-hit latency metrics explicitly, record zero or null rather than fabricated timings, record cache hits for every endpoint, and persist status/error outcomes. Report denominators for each percentile and distinguish completed, failed, cancelled, and cached requests."
+      }
+    ]
+  }
+}
